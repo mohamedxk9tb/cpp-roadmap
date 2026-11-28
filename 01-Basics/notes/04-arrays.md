@@ -1,194 +1,137 @@
-# Arrays in C++
+# 04 - Arrays
 
-## Navigation
+## A real-life hook
 
-- Previous: [Loops](03-loops.md)
-- Next: [Functions](05-functions.md)
-- Task: [Task 4 - Arrays](../tasks/task4-arrays.md)
+A class list. You do not create a separate variable for every student, `student1`, `student2`, all the way to `student40`. You make one list and pick a student by position.
 
----
+An array is that list. One name, many boxes in a row, each reached by its index. The first box is at index 0, not 1, and that single fact causes more beginner bugs than almost anything else in C++.
 
-##  What is an Array?
-
-An array is a collection of elements of the same data type stored in contiguous memory.
-
----
-
-##  Why use arrays?
-
-- Store multiple values in one variable
-- Easy to loop through
-- Organized data
-
----
-
-##  Syntax
-
-```cpp
-int arr[5] = {1, 2, 3, 4, 5};
-```
-
-## Visualization
-
-```mermaid
-flowchart LR
-    subgraph Memory_Array
-        A["arr[0]<br/>1"] --> B["arr[1]<br/>2"] --> C["arr[2]<br/>3"] --> D["arr[3]<br/>4"] --> E["arr[4]<br/>5"]
-    end
-    subgraph Index
-        F[0] --> G[1] --> H[2] --> I[3] --> J[4]
-    end
-```
-
----
-
-##  Access Elements
-
-Array index starts from 0.
-
-```cpp
-cout << arr[0]; // first element
-cout << arr[4]; // last element
-```
-
-## Visualization
-
-```mermaid
-flowchart LR
-    subgraph Array
-        A["Index 0<br/>Value: 1"] --> B["Index 1<br/>Value: 2"] --> C["Index 2<br/>Value: 3"] --> D["Index 3<br/>Value: 4"] --> E["Index 4<br/>Value: 5"]
-    end
-    F["arr[0]"] --> A
-    G["arr[2]"] --> C
-```
-
----
-
-##  Input Array
-
-```cpp
-int arr[5];
-
-for(int i = 0; i < 5; i++){
-    cin >> arr[i];
-}
-```
-
----
-
-##  Output Array
-
-```cpp
-for(int i = 0; i < 5; i++){
-    cout << arr[i] << " ";
-}
-```
-
----
-
-##  Traversing Array
-
-```cpp
-for(int i = 0; i < 5; i++){
-    cout << arr[i];
-}
-```
-
----
-
-##  Common Mistakes
-
-- Accessing index out of range ❌
-- Using wrong size ❌
-
----
-
-##  Tips
-
-- Index starts from 0
-- Always use loop with arrays
-
----
-
-##  Example: Sum of Array
-
-```cpp
-int arr[5];
-int sum = 0;
-
-for(int i = 0; i < 5; i++){
-    cin >> arr[i];
-    sum += arr[i];
-}
-
-cout << sum;
-```
-
----
-
-## Full Example
+## Declaring and using an array
 
 ```cpp
 #include <iostream>
-using namespace std;
 
 int main() {
-    int arr[5];
+    int scores[5] = {85, 90, 78, 92, 88};
 
-    cout << "Enter 5 numbers:\n";
+    std::cout << "First score: " << scores[0] << "\n";
+    std::cout << "Third score: " << scores[2] << "\n";
 
-    for(int i = 0; i < 5; i++){
-        cin >> arr[i];
+    scores[1] = 95;
+    std::cout << "Updated second score: " << scores[1] << "\n";
+
+    std::cout << "All scores: ";
+    for (int i = 0; i < 5; ++i) {
+        std::cout << scores[i] << " ";
     }
-
-    int max = arr[0];
-
-    for(int i = 1; i < 5; i++){
-        if(arr[i] > max){
-            max = arr[i];
-        }
-    }
-
-    cout << "Max = " << max;
-
+    std::cout << "\n";
     return 0;
 }
 ```
 
----
+`int scores[5]` reserves five integers side by side. The list in braces fills them in order. `scores[0]` is 85, `scores[4]` is 88. There is no `scores[5]`. That slot does not exist, and reading it gives garbage or crashes. The loop uses `i < 5` for exactly that reason, and it is the pattern you will use a hundred times.
+
+Expected output:
+
+```text
+First score: 85
+Third score: 78
+Updated second score: 95
+All scores: 85 95 78 92 88
+```
+
+## Size, and what happens when you leave it out
+
+You can let the compiler count for you when you initialise on the same line.
+
+```cpp
+#include <iostream>
+
+int main() {
+    int marks[] = {10, 20, 30};
+    std::cout << "Size in elements is 3, but let us check bytes: ";
+    std::cout << sizeof(marks) / sizeof(marks[0]) << "\n";
+
+    double temperatures[7] = {0.0};
+    std::cout << "First temperature: " << temperatures[0] << "\n";
+    std::cout << "Last temperature: " << temperatures[6] << "\n";
+    return 0;
+}
+```
+
+`sizeof(marks) / sizeof(marks[0])` is the old-school way to get the element count. It works only on a real array in the same scope, not on a pointer, which is a trap you will meet in note 08. `double temperatures[7] = {0.0};` sets the first element to 0 and the rest to 0 too. Uninitialised local arrays hold garbage, so initialise them.
+
+Expected output:
+
+```text
+Size in elements is 3, but let us check bytes: 3
+First temperature: 0
+Last temperature: 0
+```
+
+## Two-dimensional arrays
+
+A table needs rows and columns. A 2D array is an array of arrays.
+
+```cpp
+#include <iostream>
+
+int main() {
+    int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};
+
+    for (int row = 0; row < 2; ++row) {
+        for (int col = 0; col < 3; ++col) {
+            std::cout << grid[row][col] << " ";
+        }
+        std::cout << "\n";
+    }
+    return 0;
+}
+```
+
+`grid[0][2]` is 3. `grid[1][0]` is 4. The outer loop picks the row, the inner loop walks across the columns, and the newline after each row keeps the table shape on screen.
+
+Expected output:
+
+```text
+1 2 3
+4 5 6
+```
+
+## Flow
+
+```mermaid
+flowchart LR
+    A[scores array] --> B["[0] = 85"]
+    A --> C["[1] = 90"]
+    A --> D["[2] = 78"]
+    A --> E["[3] = 92"]
+    A --> F["[4] = 88"]
+    G[Index 5] --> H[Does not exist<br/>out of bounds]
+```
+
+## Common mistakes
+
+**Index 1 thinking.** The first element is 0, the last is size minus 1. Writing `for (int i = 1; i <= 5; ++i)` on a 5-element array skips the first element and reads past the end. Both are wrong, and the second one can crash.
+
+**Out of bounds access.** C++ does not check your index at runtime for plain arrays. `scores[10]` compiles fine and reads whatever memory sits there. That is not a friendly error message. It is silent corruption. Stay inside the range.
+
+**Forgetting the size when passing arrays to functions.** An array passed to a function loses its size information. You have to pass the size as a separate argument. Note 05 shows that pattern, and it trips everyone the first time.
+
+**Assuming arrays grow.** They do not. A 5-element array stays 5 elements. If you need a list that grows, that is what `std::vector` is for, and you will meet it after this section.
+
+## Thinking questions
+
+- Why does C++ start indexing at 0? Think about the address maths, even if you cannot prove it yet.
+- What would happen if you printed `scores[5]` ten times in a row? Would it print the same garbage each time?
+- When is a 2D array the right choice, and when would two separate 1D arrays be simpler?
 
 ## Practice
 
-###  Easy
+1. Store 7 daily temperatures, print the average and the hottest day.
+2. Reverse an array of 5 numbers in place and print the result.
+3. Make a 3 by 3 grid, fill it with numbers 1 to 9, and print the sum of each row.
 
-- Input 5 numbers and print them
+## Task
 
-###  Medium
-
-- Find sum of array
-- Find max value
-
-###  Challenge
-
-- Reverse array
-- Find minimum value
-
----
-
-## Summary
-
-- Array stores multiple values
-- Index starts from 0
-- Use loops to handle arrays
-
----
-
-##  Next Step
-
-Go to → `05-functions.md`
-
----
-
-##  Apply What You Learned
-
-Go to → [Task 4: Arrays](../tasks/task4-arrays.md)
+Do [Task 4](../tasks/task4.md) - a small marks analyser using arrays and loops.

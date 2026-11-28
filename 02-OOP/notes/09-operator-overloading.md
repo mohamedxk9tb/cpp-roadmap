@@ -1,493 +1,98 @@
-# Operator Overloading
+# 09 - Operator Overloading
 
-## Navigation
+## A real-life hook
 
-- Previous: [08 - Static Members](08-static.md)
-- Next: —
+You can add two numbers with `+`. You can compare two strings with `==`. Would it not be nice to add two vectors the same way, or print a student with `cout << s` instead of writing five print lines every time?
 
----
+Operator overloading lets a class define what an operator means for its own type. It makes user code read like normal code.
 
-## Overview
+## The idea in one paragraph
 
-Operator overloading allows you to redefine the behavior of built-in operators for user-defined types. This makes your classes work naturally with standard operators, improving code readability and expressiveness.
-
----
-
-## Explanation
-
-### Arithmetic Operators
+You define a function named `operator+`, `operator==`, or `operator<<` and the compiler uses it when that operator appears with your type. Overload operators that make sense for the type, keep their usual meaning, and do not get clever. `+` should add, not subtract. `==` should compare, not print. A good rule: if a reader would be surprised by what the operator does, do not overload it that way.
 
 ```cpp
 #include <iostream>
-using namespace std;
 
-class Complex {
+class Vector2D {
 private:
-    double real;
-    double imaginary;
+    double x = 0.0;
+    double y = 0.0;
 
 public:
-    Complex(double r = 0, double i = 0) : real(r), imaginary(i) {}
+    Vector2D(double xValue, double yValue) : x(xValue), y(yValue) {}
 
-    // Overload +
-    Complex operator+(const Complex& other) const {
-        return Complex(real + other.real, imaginary + other.imaginary);
+    Vector2D operator+(const Vector2D& other) const {
+        return Vector2D(x + other.x, y + other.y);
     }
 
-    // Overload -
-    Complex operator-(const Complex& other) const {
-        return Complex(real - other.real, imaginary - other.imaginary);
+    bool operator==(const Vector2D& other) const {
+        return x == other.x && y == other.y;
     }
 
-    // Overload *
-    Complex operator*(const Complex& other) const {
-        return Complex(
-            real * other.real - imaginary * other.imaginary,
-            real * other.imaginary + imaginary * other.real
-        );
-    }
-
-    void display() const {
-        cout << real;
-        if (imaginary >= 0) cout << "+";
-        cout << imaginary << "i" << endl;
-    }
-};
-
-int main() {
-    Complex c1(3, 2);
-    Complex c2(1, 4);
-
-    Complex sum = c1 + c2;
-    Complex diff = c1 - c2;
-    Complex prod = c1 * c2;
-
-    cout << "c1: ";
-    c1.display();
-
-    cout << "c2: ";
-    c2.display();
-
-    cout << "c1 + c2: ";
-    sum.display();
-
-    cout << "c1 - c2: ";
-    diff.display();
-
-    cout << "c1 * c2: ";
-    prod.display();
-
-    return 0;
-}
-```
-
-### Comparison Operators
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Fraction {
-private:
-    int numerator;
-    int denominator;
-
-public:
-    Fraction(int n = 0, int d = 1) : numerator(n), denominator(d) {}
-
-    // Overload ==
-    bool operator==(const Fraction& other) const {
-        return numerator * other.denominator ==
-               other.numerator * denominator;
-    }
-
-    // Overload <
-    bool operator<(const Fraction& other) const {
-        return numerator * other.denominator <
-               other.numerator * denominator;
-    }
-
-    // Overload >
-    bool operator>(const Fraction& other) const {
-        return numerator * other.denominator >
-               other.numerator * denominator;
-    }
-
-    // Overload !=
-    bool operator!=(const Fraction& other) const {
-        return !(*this == other);
-    }
-
-    double toDecimal() const {
-        return static_cast<double>(numerator) / denominator;
-    }
-
-    void display() const {
-        cout << numerator << "/" << denominator;
-    }
-};
-
-int main() {
-    Fraction f1(1, 2);
-    Fraction f2(2, 4);
-    Fraction f3(3, 4);
-
-    cout << "f1: ";
-    f1.display();
-    cout << " = " << f1.toDecimal() << endl;
-
-    cout << "f2: ";
-    f2.display();
-    cout << " = " << f2.toDecimal() << endl;
-
-    cout << "f3: ";
-    f3.display();
-    cout << " = " << f3.toDecimal() << endl;
-
-    cout << "\nf1 == f2: " << (f1 == f2 ? "true" : "false") << endl;
-    cout << "f1 < f3: " << (f1 < f3 ? "true" : "false") << endl;
-    cout << "f3 > f1: " << (f3 > f1 ? "true" : "false") << endl;
-    cout << "f1 != f3: " << (f1 != f3 ? "true" : "false") << endl;
-
-    return 0;
-}
-```
-
-### Stream Operators
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Point {
-private:
-    int x;
-    int y;
-
-public:
-    Point(int x = 0, int y = 0) : x(x), y(y) {}
-
-    // Friend function for <<
-    friend ostream& operator<<(ostream& out, const Point& p) {
-        out << "(" << p.x << ", " << p.y << ")";
+    friend std::ostream& operator<<(std::ostream& out, const Vector2D& v) {
+        out << "(" << v.x << ", " << v.y << ")";
         return out;
     }
-
-    // Friend function for >>
-    friend istream& operator>>(istream& in, Point& p) {
-        cout << "Enter x and y: ";
-        in >> p.x >> p.y;
-        return in;
-    }
 };
 
 int main() {
-    Point p1(10, 20);
-    Point p2;
-
-    // Using << operator
-    cout << "Point 1: " << p1 << endl;
-
-    // Using >> operator
-    cin >> p2;
-    cout << "Point 2: " << p2 << endl;
-
-    return 0;
+    Vector2D a{1.0, 2.0};
+    Vector2D b{3.0, 4.0};
+    Vector2D c = a + b;
+    std::cout << "a + b = " << c << "\n";
+    std::cout << "a == b? " << (a == b ? "yes" : "no") << "\n";
+    std::cout << "a == a? " << (a == a ? "yes" : "no") << "\n";
 }
 ```
 
-### Assignment Operators
+Expected output:
 
-```cpp
-#include <iostream>
-using namespace std;
-
-class String {
-private:
-    char* str;
-    int length;
-
-public:
-    String(const char* s = "") {
-        length = 0;
-        while (s[length] != '\0') length++;
-        str = new char[length + 1];
-        for (int i = 0; i <= length; i++) {
-            str[i] = s[i];
-        }
-    }
-
-    // Copy constructor
-    String(const String& other) {
-        length = other.length;
-        str = new char[length + 1];
-        for (int i = 0; i <= length; i++) {
-            str[i] = other.str[i];
-        }
-    }
-
-    // Overload =
-    String& operator=(const String& other) {
-        if (this != &other) {
-            delete[] str;
-            length = other.length;
-            str = new char[length + 1];
-            for (int i = 0; i <= length; i++) {
-                str[i] = other.str[i];
-            }
-        }
-        return *this;
-    }
-
-    // Overload +=
-    String& operator+=(const String& other) {
-        char* newStr = new char[length + other.length + 1];
-        for (int i = 0; i < length; i++) {
-            newStr[i] = str[i];
-        }
-        for (int i = 0; i <= other.length; i++) {
-            newStr[length + i] = other.str[i];
-        }
-        delete[] str;
-        str = newStr;
-        length += other.length;
-        return *this;
-    }
-
-    void display() const {
-        cout << str;
-    }
-
-    ~String() {
-        delete[] str;
-    }
-};
-
-int main() {
-    String s1("Hello");
-    String s2(" World");
-
-    cout << "s1: ";
-    s1.display();
-    cout << endl;
-
-    cout << "s2: ";
-    s2.display();
-    cout << endl;
-
-    s1 += s2;
-
-    cout << "s1 += s2: ";
-    s1.display();
-    cout << endl;
-
-    return 0;
-}
+```
+a + b = (4, 6)
+a == b? no
+a == a? yes
 ```
 
-### Unary Operators
+### Walkthrough, line by line
 
-```cpp
-#include <iostream>
-using namespace std;
+- `Vector2D operator+(const Vector2D& other) const` is a member function. `a + b` calls `a.operator+(b)`. It builds a new vector and returns it by value. It does not change `a` or `b`, which is why it is `const`.
+- `operator==` compares both coordinates. It returns a bool, and it is also `const` because comparing should not change anything.
+- `operator<<` is a `friend` function, not a member. It has to be, because the left side is `std::ostream`, not a `Vector2D`. A member version would force the awkward syntax `a << cout`, which nobody wants.
+- `friend` gives that one function access to the private `x` and `y`. Friendship is narrow: only this function gets in, nothing else does.
+- The function returns the stream by reference, so you can chain: `cout << a << b`. Returning `void` would break chaining.
+- `a == b ? "yes" : "no"` needs the parentheses around the comparison. Without them, `<<` binds tighter than `==` in a surprising way, and the code will not do what you expect. I lost time to that exact mistake.
 
-class Counter {
-private:
-    int value;
+Which operators are usually members, and which are friends? `+`, `-`, `==`, and `<` are often members. `<<` and `>>` are almost always non-member friends. Assignment `=` and subscript `[]` must be members. That split is worth memorizing, because the compiler will enforce the last part.
 
-public:
-    Counter(int v = 0) : value(v) {}
-
-    // Overload ++ (prefix)
-    Counter& operator++() {
-        value++;
-        return *this;
-    }
-
-    // Overload ++ (postfix)
-    Counter operator++(int) {
-        Counter temp = *this;
-        value++;
-        return temp;
-    }
-
-    // Overload -- (prefix)
-    Counter& operator--() {
-        value--;
-        return *this;
-    }
-
-    // Overload -- (postfix)
-    Counter operator--(int) {
-        Counter temp = *this;
-        value--;
-        return temp;
-    }
-
-    // Overload - (unary minus)
-    Counter operator-() const {
-        return Counter(-value);
-    }
-
-    // Overload ! (logical not)
-    bool operator!() const {
-        return value == 0;
-    }
-
-    int getValue() const {
-        return value;
-    }
-};
-
-int main() {
-    Counter c1(5);
-    Counter c2(10);
-
-    cout << "c1: " << c1.getValue() << endl;
-    cout << "++c1: " << (++c1).getValue() << endl;
-    cout << "c1++: " << (c1++).getValue() << endl;
-    cout << "After c1++: " << c1.getValue() << endl;
-
-    cout << "\n-c2: " << (-c2).getValue() << endl;
-    cout << "!c1: " << (!c1 ? "true" : "false") << endl;
-
-    Counter c3(0);
-    cout << "!c3: " << (!c3 ? "true" : "false") << endl;
-
-    return 0;
-}
-```
-
-### Subscript Operator
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Array {
-private:
-    int arr[5];
-    int size;
-
-public:
-    Array() : size(5) {
-        for (int i = 0; i < size; i++) {
-            arr[i] = 0;
-        }
-    }
-
-    // Overload []
-    int& operator[](int index) {
-        if (index < 0 || index >= size) {
-            cout << "Index out of bounds!" << endl;
-            return arr[0];
-        }
-        return arr[index];
-    }
-
-    // Const version
-    int operator[](int index) const {
-        if (index < 0 || index >= size) {
-            return 0;
-        }
-        return arr[index];
-    }
-
-    void display() const {
-        for (int i = 0; i < size; i++) {
-            cout << arr[i] << " ";
-        }
-        cout << endl;
-    }
-};
-
-int main() {
-    Array a;
-
-    a[0] = 10;
-    a[1] = 20;
-    a[2] = 30;
-    a[3] = 40;
-    a[4] = 50;
-
-    cout << "Array elements: ";
-    a.display();
-
-    cout << "a[2]: " << a[2] << endl;
-
-    return 0;
-}
-```
-
----
-
-## Visualization
+## A picture of it
 
 ```mermaid
-flowchart TD
-    A["Operator Overloading"] --> B["Arithmetic"]
-    A --> C["Comparison"]
-    A --> D["Stream"]
-    A --> E["Assignment"]
-    A --> F["Unary"]
-    A --> G["Subscript"]
-
-    B --> H["Binary"]
-    C --> H
-    D --> I["Friend"]
-    E --> J["Returns ref"]
-    F --> K["Prefix/Postfix"]
-    G --> L["Array access"]
+classDiagram
+    class Vector2D {
+        -double x
+        -double y
+        +operator+(other) Vector2D
+        +operator==(other) bool
+        +operator<<() ostream
+    }
 ```
 
----
+Think of each operator as a named function with a funny name. `a + b` is just a call in disguise.
 
-## Advantages
+## Common mistakes
 
-| Advantage      | Description                       |
-| -------------- | --------------------------------- |
-| Natural syntax | Objects work like built-in types  |
-| Readability    | Clearer than method calls         |
-| Expressiveness | Intuitive operator usage          |
-| Flexibility    | Customize behavior for your types |
+1. **Overloading an operator to do something unrelated.** `+` that deletes a file is a joke that nobody will laugh at in a code review.
+2. **Returning a reference to a local object.** `operator+` returns by value for a reason. Returning a reference to a local variable is a dangling reference.
+3. **Forgetting `const` on comparison operators.** Then you cannot compare `const` objects, and the error points far from the cause.
+4. **Overloading `<<` as a member.** It compiles in a weird way and the syntax comes out backwards. Use a friend function.
+5. **Changing the operator's precedence or arity.** You cannot. `+` stays binary, `!` stays unary. The language decides that, not you.
 
----
+## Practice
 
-## Disadvantages
+1. Add `operator-` to `Vector2D` and test it.
+2. Add `operator!=` in terms of `operator==`. In C++20 you can also write `operator<=>`, but a simple `!=` is enough here.
+3. Overload `<<` for the `Book` class from note 06, so `cout << book` prints title and author.
 
-| Disadvantage | Description                        |
-| ------------ | ---------------------------------- |
-| Complexity   | Can make code harder to understand |
-| Overuse      | Should not overload without reason |
-| Limitations  | Cannot create new operators        |
-| Confusion    | May not match user expectations    |
+## Try it yourself
 
----
-
-## Common Mistakes
-
-1. **Overloading for wrong types** - At least one operand must be user-defined
-2. **Not returning reference** - Breaks chaining of operators
-3. **Forgetting const correctness** - Should have const versions
-4. **Not handling all cases** - Incomplete operator implementation
-5. **Changing precedence** - Cannot change operator precedence
-
----
-
-## Thinking Questions
-
-1. What operators cannot be overloaded in C++?
-2. Why should comparison operators be symmetric?
-3. What is the difference between prefix and postfix ++?
-4. Why are stream operators typically friend functions?
-5. When should you overload the assignment operator?
-
----
-
-## Practice Problems
-
-1. Create a class `Matrix` (2x2) and overload + and \* operators.
-2. Create a class `Date` and overload == and < operators.
-3. Create a class `Vector` and overload + and - operators.
-4. Create a class that overloads << for custom output.
-5. Create a class that overloads [] for bounds-checked array access.
+Work through [Task 9](../tasks/task9-operator-overloading.md).

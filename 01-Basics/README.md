@@ -1,81 +1,118 @@
-# Level 01 — Basics
+# 01 - Basics
 
-## Start Here
+Welcome. This is where C++ stops looking scary and starts making sense.
 
-Begin your C++ journey with: [01-variables.md](notes/01-variables.md)
+I wrote these notes the way I wish someone had explained them to me in first year. Not a textbook dump. Short stories, code you can actually run, and the mistakes I made myself so you can skip them. If you have never written C++ before, start at the top and go in order. If you already know a bit of Python or Java, you will still want to read the pointers and references notes carefully. That is where most people trip.
 
----
+## How to use this section
 
-## How to Study
+1. Read one note at a time. Do not skim five notes in one night.
+2. Type the code yourself. Copy-paste feels fast and teaches nothing.
+3. Do the task linked at the end of each note before you move on.
+4. When you finish all 13 notes, try the exam, then the problems, then build the four small projects.
 
-Follow this order for best results:
+You need a compiler. On Linux or macOS, `g++` works. On Windows, install MinGW or use WSL. Every example here compiles with:
 
-1. **Read the note** — Understand the concept
-2. **Solve the task** — Apply what you learned
-3. **Build the project** — Create something real
-4. **Practice problems** — Test your skills
-5. **Take the exam** — Verify your knowledge
+```bash
+g++ -std=c++20 -Wall -Wextra -o program main.cpp
+./program
+```
 
----
+The `-Wall -Wextra` flags matter. They catch sloppy mistakes early, and in this section sloppy mistakes are the whole lesson.
 
-## Learning Path
+A quick word on style. You will not find the whole standard namespace pulled into a file anywhere in this section. We write `std::cout`, `std::string`, `std::vector` and so on, or we pull in one single name with a line like `using std::cout;` when it really helps readability. Pulling the whole `std` namespace in feels handy for five lines, then it starts clashing with your own function names in a 500-line program. I learned that the hard way in a project where my own `count` function fought the standard one for an afternoon. Prefixing is boring. Boring wins here.
 
-### Step 1 — Notes
+## Table of contents
 
-| #   | Topic                | File                                             |
-| --- | -------------------- | ------------------------------------------------ |
-| 1   | Variables and Types  | [01-variables.md](notes/01-variables.md)         |
-| 2   | Conditions (if-else) | [02-if-else.md](notes/02-if-else.md)             |
-| 3   | Loops                | [03-loops.md](notes/03-loops.md)                 |
-| 4   | Arrays               | [04-arrays.md](notes/04-arrays.md)               |
-| 5   | Functions            | [05-functions.md](notes/05-functions.md)         |
-| 6   | Input/Output         | [06-input-output.md](notes/06-input-output.md)   |
-| 7   | Strings              | [07-strings.md](notes/07-strings.md)             |
-| 8   | Pointers             | [08-pointers.md](notes/08-pointers.md)           |
-| 9   | References           | [09-references.md](notes/09-references.md)       |
-| 10  | Type Casting         | [10-type-casting.md](notes/10-type-casting.md)   |
-| 11  | Enums and Structs    | [11-enums-structs.md](notes/11-enums-structs.md) |
+| # | Note | What you will learn |
+|---|------|---------------------|
+| 01 | [Variables](notes/01-variables.md) | Types, naming, memory, `const` |
+| 02 | [If / Else](notes/02-if-else.md) | Decisions, conditions, `switch` |
+| 03 | [Loops](notes/03-loops.md) | `for`, `while`, `do-while`, breaking out |
+| 04 | [Arrays](notes/04-arrays.md) | Fixed-size collections, indexing |
+| 05 | [Functions](notes/05-functions.md) | Splitting code into reusable pieces |
+| 06 | [Input / Output](notes/06-input-output.md) | `cin`, `cout`, formatting, reading lines |
+| 07 | [Strings](notes/07-strings.md) | `std::string`, searching, changing text |
+| 08 | [Pointers](notes/08-pointers.md) | Addresses, `*`, `&`, `nullptr` |
+| 09 | [References](notes/09-references.md) | Aliases, references vs pointers |
+| 10 | [Type Casting](notes/10-type-casting.md) | Safe and unsafe conversions |
+| 11 | [Enums & Structs](notes/11-enums-structs.md) | Grouping related data |
+| 12 | [Auto, Scope & Lifetime](notes/12-auto-scope-lifetime.md) | Type deduction, where variables live and die |
+| 13 | [File I/O](notes/13-file-io.md) | Reading and writing files with `fstream` |
 
-### Step 2 — Tasks
+## Learning flow
 
-| #   | Topic             | File                                                     |
-| --- | ----------------- | -------------------------------------------------------- |
-| 1   | Variables         | [task1-variables.md](tasks/task1-variables.md)           |
-| 2   | If-Else           | [task2-if.md](tasks/task2-if.md)                         |
-| 3   | Loops             | [task3-loops.md](tasks/task3-loops.md)                   |
-| 4   | Arrays            | [task4-arrays.md](tasks/task4-arrays.md)                 |
-| 5   | Functions         | [task5-functions.md](tasks/task5-functions.md)           |
-| 6   | Input/Output      | [task6-io.md](tasks/task6-io.md)                         |
-| 7   | Strings           | [task7-strings.md](tasks/task7-strings.md)               |
-| 8   | Pointers          | [task8-pointers.md](tasks/task8-pointers.md)             |
-| 9   | References        | [task9-references.md](tasks/task9-references.md)         |
-| 10  | Type Casting      | [task10-casting.md](tasks/task10-casting.md)             |
-| 11  | Enums and Structs | [task11-enums-structs.md](tasks/task11-enums-structs.md) |
+```mermaid
+flowchart LR
+    A[Variables] --> B[If / Else]
+    B --> C[Loops]
+    C --> D[Arrays]
+    D --> E[Functions]
+    E --> F[Input / Output]
+    F --> G[Strings]
+    G --> H[Pointers]
+    H --> I[References]
+    I --> J[Type Casting]
+    J --> K[Enums & Structs]
+    K --> L[Auto, Scope, Lifetime]
+    L --> M[File I/O]
+    M --> N[Exam + Problems]
+    N --> O[Projects]
+```
 
-### Step 3 — Projects
+Variables first, because everything else stores something. Decisions and loops next, because programs need to choose and repeat. Arrays and functions let you organise. Input, output and strings make programs talk to people. Pointers and references are the hard middle, so take your time there. Casting, enums and structs tidy up your types. Auto, scope and lifetime answer the "where did my variable go?" questions. File I/O closes the section by letting your programs remember things after they close.
 
-| Project           | Description                 | Folder                                                     |
-| ----------------- | --------------------------- | ---------------------------------------------------------- |
-| Calculator        | Basic arithmetic operations | [projects/calculator/](projects/calculator/)               |
-| Guessing Game     | Number guessing game        | [projects/guessing-game/](projects/guessing-game/)         |
-| Login System      | Simple authentication       | [projects/login-system/](projects/login-system/)           |
-| Binary to Decimal | Number conversion           | [projects/binary-to-decimal/](projects/binary-to-decimal/) |
+## Tasks
 
-### Step 4 — Problems
+Each note links to a short task. They are small on purpose.
 
-| Level  | File                                     |
-| ------ | ---------------------------------------- |
-| Easy   | [problems/easy.md](problems/easy.md)     |
-| Medium | [problems/medium.md](problems/medium.md) |
+- [Task 1 - Variables](tasks/task1.md)
+- [Task 2 - If / Else](tasks/task2.md)
+- [Task 3 - Loops](tasks/task3.md)
+- [Task 4 - Arrays](tasks/task4.md)
+- [Task 5 - Functions](tasks/task5.md)
+- [Task 6 - Input / Output](tasks/task6.md)
+- [Task 7 - Strings](tasks/task7.md)
+- [Task 8 - Pointers](tasks/task8.md)
+- [Task 9 - References](tasks/task9.md)
+- [Task 10 - Type Casting](tasks/task10.md)
+- [Task 11 - Enums & Structs](tasks/task11.md)
+- [Task 12 - Auto, Scope & Lifetime](tasks/task12-auto-scope.md)
+- [Task 13 - File I/O](tasks/task13-file-io.md)
 
-### Step 5 — Exam
+## Problems
 
-| Exam       | File               |
-| ---------- | ------------------ |
-| Final Exam | [exam.md](exam.md) |
+- [Easy problems](problems/easy.md) - 6 problems, warm-up level
+- [Medium problems](problems/medium.md) - 6 problems, think a bit harder
 
----
+Hints are in the problem files. Full solutions are not. That is deliberate. Struggle a little first, then check the exam solutions file for the style we expect, or ask a classmate.
 
-## Next Step
+## Exam
 
-👉 Continue to: [02-OOP Module](../02-OOP/)
+- [Exam](exam.md) - 10 multiple choice, 5 short answer, 3 coding tasks, marked out of 100
+- [Exam solutions](exam-solutions.md) - full answers and code
+
+## Projects
+
+Build all four. They are small, but each one uses several notes at once, which is the point.
+
+| Project | Folder | What it practices |
+|---------|--------|-------------------|
+| Calculator | [projects/calculator](projects/calculator/) | Variables, if/else, loops, functions, input |
+| Guessing game | [projects/guessing-game](projects/guessing-game/) | Loops, random numbers, input validation |
+| Login system | [projects/login-system](projects/login-system/) | Strings, file I/O, structs, loops |
+| Binary to decimal | [projects/binary-to-decimal](projects/binary-to-decimal/) | Strings, loops, casting, maths |
+
+## Examples
+
+Runnable versions of the main code from the notes live in [examples/](examples/). Compile any of them the same way:
+
+```bash
+g++ -std=c++20 -Wall -Wextra -o /tmp/variables examples/01-variables.cpp
+/tmp/variables
+```
+
+## Prev / Next
+
+- Prev: none, this is the first section.
+- Next: 02 - Object-Oriented Programming (coming after you finish this section).

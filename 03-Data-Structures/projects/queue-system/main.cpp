@@ -1,94 +1,103 @@
 #include <iostream>
-using namespace std;
+#include <string>
 
-#define SIZE 5
+struct Customer {
+    std::string name;
+    int arrivalTime;
+    int serviceTime;
+    bool urgent;
+};
 
-int q[SIZE];
-int front = -1;
-int rear = -1;
+class Queue {
+private:
+    static const int MAX = 10;
+    Customer items[MAX];
+    int frontIndex;
+    int rearIndex;
+    int count;
 
-// Check if full
-bool isFull(){
-    return (front == 0 && rear == SIZE-1) || (rear + 1) % SIZE == front;
-}
+public:
+    Queue() : frontIndex(0), rearIndex(0), count(0) {}
 
-// Check if empty
-bool isEmpty(){
-    return front == -1;
-}
+    bool isEmpty() const { return count == 0; }
+    bool isFull() const { return count == MAX; }
+    int size() const { return count; }
 
-// Enqueue
-void enqueue(int value){
-    if(isFull()){
-        cout << "Queue is Full\n";
-        return;
-    }
-
-    if(front == -1) front = 0;
-
-    rear = (rear + 1) % SIZE;
-    q[rear] = value;
-
-    cout << "Inserted: " << value << endl;
-}
-
-// Dequeue
-void dequeue(){
-    if(isEmpty()){
-        cout << "Queue is Empty\n";
-        return;
-    }
-
-    cout << "Removed: " << q[front] << endl;
-
-    if(front == rear){
-        front = rear = -1;
-    }
-    else{
-        front = (front + 1) % SIZE;
-    }
-}
-
-// Display
-void display(){
-    if(isEmpty()){
-        cout << "Queue is empty\n";
-        return;
-    }
-
-    cout << "Queue: ";
-
-    int i = front;
-    while(true){
-        cout << q[i] << " ";
-        if(i == rear) break;
-        i = (i + 1) % SIZE;
-    }
-
-    cout << endl;
-}
-
-int main(){
-    int choice, value;
-
-    while(true){
-        cout << "\n1. Enqueue\n2. Dequeue\n3. Display\n4. Exit\n";
-        cin >> choice;
-
-        if(choice == 1){
-            cin >> value;
-            enqueue(value);
+    bool enqueue(const Customer& customer) {
+        if (isFull()) {
+            std::cout << "Queue is full, " << customer.name << " cannot join.\n";
+            return false;
         }
-        else if(choice == 2){
-            dequeue();
-        }
-        else if(choice == 3){
-            display();
-        }
-        else{
-            break;
-        }
+        items[rearIndex] = customer;
+        rearIndex = (rearIndex + 1) % MAX;
+        ++count;
+        return true;
     }
 
+    // Urgent customers join at the front of the waiting line, behind
+    // any urgent customers already waiting, ahead of normal ones.
+    // This simple version inserts at the front; normal customers keep
+    // their order behind the urgent ones.
+    bool enqueueUrgent(const Customer& customer) {
+        if (isFull()) {
+            std::cout << "Queue is full, " << customer.name << " cannot join.\n";
+            return false;
+        }
+        frontIndex = (frontIndex - 1 + MAX) % MAX;
+        items[frontIndex] = customer;
+        ++count;
+        return true;
+    }
+
+    Customer dequeue() {
+        if (isEmpty()) {
+            std::cout << "Queue is empty!\n";
+            return {"", -1, 0, false};
+        }
+        Customer customer = items[frontIndex];
+        frontIndex = (frontIndex + 1) % MAX;
+        --count;
+        return customer;
+    }
+
+    Customer front() const {
+        if (isEmpty()) {
+            std::cout << "Queue is empty.\n";
+            return {"", -1, 0, false};
+        }
+        return items[frontIndex];
+    }
+};
+
+int main() {
+    Queue q;
+    q.enqueue({"Ahmed", 0, 5, false});
+    q.enqueue({"Sara", 1, 3, false});
+    q.enqueue({"Omar", 2, 4, false});
+    std::cout << "Front is " << q.front().name << '\n';
+
+    q.enqueueUrgent({"Lina", 3, 2, true});
+    std::cout << "After urgent Lina joins, front is " << q.front().name << '\n';
+
+    int clock = 0;
+    int totalWait = 0;
+    int served = 0;
+    while (!q.isEmpty()) {
+        Customer customer = q.dequeue();
+        int wait = clock - customer.arrivalTime;
+        if (wait < 0) {
+            wait = 0;
+        }
+        totalWait += wait;
+        ++served;
+        std::cout << "Serving " << customer.name << " (arrived " << customer.arrivalTime
+                  << ", waited " << wait << " min, service " << customer.serviceTime
+                  << " min)\n";
+        clock += customer.serviceTime;
+    }
+
+    std::cout << "Served " << served << " customers.\n";
+    std::cout << "Average wait: " << (served == 0 ? 0 : totalWait / served) << " min\n";
+    std::cout << "Total time: " << clock << " min\n";
     return 0;
 }

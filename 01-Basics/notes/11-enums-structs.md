@@ -1,356 +1,173 @@
-# Enumerations and Structures
+# 11 - Enums & Structs
 
-## Navigation
+## A real-life hook
 
-- Previous: [10 - Type Casting](10-type-casting.md)
-- Next: —
+A student record is not one value. It is a name, an age, a GPA, and a level, all belonging together. If you store those in four separate arrays, keeping them in sync becomes a nightmare. Change the order in one array and the names no longer match the ages.
 
----
+Structs bundle related values into one named package. Enums give names to a fixed set of choices, so your code says `Level::Senior` instead of a magic number like 3 that nobody remembers the meaning of.
 
-## Overview
-
-Enumerations (enums) and structures (structs) are user-defined data types that help organize related data. Enums create named constant values, while structures group different data types together.
-
----
-
-## Explanation
-
-### Enumerations (enum)
-
-An enumeration is a set of named integer constants:
-
-```cpp
-#include <iostream>
-using namespace std;
-
-// Traditional enum
-enum Color {
-    RED = 1,
-    GREEN = 2,
-    BLUE = 3
-};
-
-int main() {
-    Color c = RED;
-
-    cout << "Color value: " << c << endl;
-
-    if (c == RED) {
-        cout << "Selected color is RED" << endl;
-    }
-
-    // Switch with enum
-    switch (c) {
-        case RED:   cout << "Red" << endl; break;
-        case GREEN: cout << "Green" << endl; break;
-        case BLUE:  cout << "Blue" << endl; break;
-    }
-
-    return 0;
-}
-```
-
-### Enum Class (Scoped Enumeration)
-
-```cpp
-#include <iostream>
-using namespace std;
-
-// Enum class - scoped and stronger type safety
-enum class Day {
-    MONDAY = 1,
-    TUESDAY = 2,
-    WEDNESDAY = 3,
-    THURSDAY = 4,
-    FRIDAY = 5,
-    SATURDAY = 6,
-    SUNDAY = 7
-};
-
-int main() {
-    Day today = Day::MONDAY;
-
-    // Must use scope resolution
-    cout << "Day value: " << static_cast<int>(today) << endl;
-
-    // No implicit conversion to int
-    // int d = today;  // Error
-    int d = static_cast<int>(today);  // OK
-
-    return 0;
-}
-```
-
-### Enum with Underlying Type
-
-```cpp
-#include <iostream>
-using namespace std;
-
-// Specify underlying type
-enum class Status : unsigned char {
-    PENDING = 0,
-    SUCCESS = 1,
-    FAILED = 2
-};
-
-int main() {
-    Status s = Status::SUCCESS;
-
-    cout << "Status size: " << sizeof(s) << endl;
-    cout << "Status value: " << static_cast<int>(s) << endl;
-
-    return 0;
-}
-```
-
-### Structures (struct)
-
-A structure is a composite data type that groups different variables:
+## Structs, grouping data
 
 ```cpp
 #include <iostream>
 #include <string>
-using namespace std;
-
-struct Person {
-    string name;
-    int age;
-    double height;
-};
-
-int main() {
-    Person p1;
-    p1.name = "John";
-    p1.age = 25;
-    p1.height = 5.9;
-
-    cout << "Name: " << p1.name << endl;
-    cout << "Age: " << p1.age << endl;
-    cout << "Height: " << p1.height << endl;
-
-    return 0;
-}
-```
-
-### Structure Initialization
-
-```cpp
-#include <iostream>
-using namespace std;
-
-struct Point {
-    int x;
-    int y;
-};
-
-int main() {
-    // Different initialization methods
-    Point p1 = {10, 20};           // Brace initialization
-    Point p2 = {.x = 30, .y = 40}; // Designated initializer
-    Point p3{50, 60};              // Uniform initialization
-
-    cout << "p1: " << p1.x << ", " << p1.y << endl;
-    cout << "p2: " << p2.x << ", " << p2.y << endl;
-    cout << "p3: " << p3.x << ", " << p3.y << endl;
-
-    return 0;
-}
-```
-
-### Structure with Functions
-
-```cpp
-#include <iostream>
-using namespace std;
-
-struct Rectangle {
-    double width;
-    double height;
-
-    // Member function
-    double area() {
-        return width * height;
-    }
-
-    // Member function
-    double perimeter() {
-        return 2 * (width + height);
-    }
-};
-
-int main() {
-    Rectangle r{5.0, 3.0};
-
-    cout << "Area: " << r.area() << endl;
-    cout << "Perimeter: " << r.perimeter() << endl;
-
-    return 0;
-}
-```
-
-### Nested Structures
-
-```cpp
-#include <iostream>
-using namespace std;
-
-struct Date {
-    int day;
-    int month;
-    int year;
-};
-
-struct Employee {
-    string name;
-    int id;
-    Date hireDate;
-};
-
-int main() {
-    Employee emp;
-    emp.name = "Alice";
-    emp.id = 1001;
-    emp.hireDate = {15, 3, 2022};
-
-    cout << "Name: " << emp.name << endl;
-    cout << "Hire Date: " << emp.hireDate.day << "/"
-         << emp.hireDate.month << "/"
-         << emp.hireDate.year << endl;
-
-    return 0;
-}
-```
-
-### Array of Structures
-
-```cpp
-#include <iostream>
-using namespace std;
 
 struct Student {
-    string name;
-    int grade;
+    std::string name;
+    int age = 0;
+    double gpa = 0.0;
 };
 
 int main() {
-    Student students[3] = {
-        {"Alice", 95},
-        {"Bob", 87},
-        {"Charlie", 92}
-    };
+    Student s1;
+    s1.name = "Sara";
+    s1.age = 20;
+    s1.gpa = 3.7;
 
-    for (int i = 0; i < 3; i++) {
-        cout << students[i].name << ": "
-             << students[i].grade << endl;
-    }
+    Student s2{"Omar", 21, 3.4};
 
+    std::cout << s1.name << ", age " << s1.age << ", GPA " << s1.gpa << "\n";
+    std::cout << s2.name << ", age " << s2.age << ", GPA " << s2.gpa << "\n";
     return 0;
 }
 ```
 
-### Passing Structures to Functions
+`struct Student` defines a new type with three members. `s1.name` reaches one member with the dot operator. You can fill members one by one, or initialise them all in braces in order, as with `s2`. The default values `= 0` and `= 0.0` in the definition mean a fresh `Student` never holds garbage for those members. I wish I had used defaults earlier. An uninitialised GPA once printed as a wild number in a demo, and I had to explain to the class that no, the student did not have a GPA of 4 billion.
+
+Expected output:
+
+```text
+Sara, age 20, GPA 3.7
+Omar, age 21, GPA 3.4
+```
+
+## Structs with functions
+
+A struct can hold functions too, though that is a step toward classes, which come in the next section. For now, a small helper that belongs to the data is fine.
 
 ```cpp
 #include <iostream>
-using namespace std;
+#include <string>
 
 struct Point {
-    int x;
-    int y;
+    double x = 0.0;
+    double y = 0.0;
+
+    void print() const {
+        std::cout << "(" << x << ", " << y << ")\n";
+    }
 };
 
-// Pass by value
-void printPointByValue(Point p) {
-    cout << "(" << p.x << ", " << p.y << ")" << endl;
-}
-
-// Pass by reference
-void printPointByRef(Point& p) {
-    cout << "(" << p.x << ", " << p.y << ")" << endl;
-}
-
-// Pass by const reference
-void printPointByConstRef(const Point& p) {
-    cout << "(" << p.x << ", " << p.y << ")" << endl;
-}
-
 int main() {
-    Point p{10, 20};
-
-    printPointByValue(p);
-    printPointByRef(p);
-    printPointByConstRef(p);
-
+    Point p{3.0, 4.0};
+    p.print();
     return 0;
 }
 ```
 
----
+`print() const` promises not to change the point. The `const` after the function name is that promise. Expected output: `(3, 4)`.
 
-## Visualization
+## Enums, named choices
 
-```mermaid
-flowchart TB
-    A[User-Defined Types] --> B[Enumerations]
-    A --> C[Structures]
+```cpp
+#include <iostream>
 
-    B --> D[enum: named constants]
-    B --> E[enum class: scoped]
+enum class Level {
+    Freshman,
+    Sophomore,
+    Junior,
+    Senior
+};
 
-    C --> F[Group variables]
-    C --> G[Can have functions]
-    C --> H[Can be nested]
-    C --> I[Can form arrays]
+int main() {
+    Level myLevel = Level::Junior;
+
+    if (myLevel == Level::Junior) {
+        std::cout << "Third year. The hard year.\n";
+    }
+
+    if (myLevel == Level::Senior) {
+        std::cout << "Final year.\n";
+    } else {
+        std::cout << "Not final year yet.\n";
+    }
+    return 0;
+}
 ```
 
----
+`enum class Level` creates a type whose only values are the four listed. `Level::Junior` reads clearly, and the compiler stops you from comparing a `Level` with a plain integer by accident. Behind the scenes, `Freshman` is 0, `Sophomore` is 1, and so on, but you should not rely on those numbers in your logic. Use the names.
 
-## Advantages
+Expected output:
 
-| Advantage    | Description                               |
-| ------------ | ----------------------------------------- |
-| Readability  | Meaningful names instead of magic numbers |
-| Type safety  | enum class prevents implicit conversions  |
-| Organization | Group related data together               |
-| Reusability  | Create custom types for problem domain    |
+```text
+Third year. The hard year.
+Not final year yet.
+```
 
----
+## Enums and structs together
 
-## Disadvantages
+This is the combination you will use in real programs: a struct holding an enum member.
 
-| Disadvantage     | Description                                    |
-| ---------------- | ---------------------------------------------- |
-| Limited methods  | Structs cannot have private members by default |
-| Enum limitations | Traditional enum has implicit conversion       |
-| Verbosity        | More code than simple variables                |
+```cpp
+#include <iostream>
+#include <string>
 
----
+enum class Status {
+    Active,
+    Graduated,
+    Suspended
+};
 
-## Common Mistakes
+struct Student {
+    std::string name;
+    Status status = Status::Active;
+};
 
-1. **Using magic numbers instead of enums** - Reduces readability
-2. **Forgetting scope resolution with enum class** - Compilation error
-3. **Not specifying underlying type for enum** - Platform-dependent size
-4. **Confusing struct with class** - Default access specifier difference
-5. **Not initializing structure members** - Undefined values
+int main() {
+    Student s{"Lina", Status::Graduated};
 
----
+    if (s.status == Status::Graduated) {
+        std::cout << s.name << " has graduated.\n";
+    }
+    return 0;
+}
+```
 
-## Thinking Questions
+Expected output: `Lina has graduated.` Compare that with storing status as an `int` where 0 means active, 1 means graduated, and nobody remembers which is which after a week. Names win.
 
-1. What is the difference between enum and enum class?
-2. Why should you prefer enum class over traditional enum?
-3. What is the default access specifier in a struct?
-4. How do you pass a structure to a function efficiently?
-5. Can a structure contain member functions?
+## Flow
 
----
+```mermaid
+flowchart TD
+    A[struct Student] --> B[name: string]
+    A --> C[age: int]
+    A --> D[gpa: double]
+    A --> E[status: Status enum]
+    E --> F[Active / Graduated / Suspended]
+```
 
-## Practice Problems
+## Common mistakes
 
-1. Write a program to create an enum for days of the week.
-2. Create a program to store and display student information using struct.
-3. Write a program to calculate area and perimeter using struct with functions.
-4. Create a program to manage an array of points.
-5. Write a program to demonstrate nested structures (Date inside Employee).
+**Plain enum vs enum class.** A plain `enum` leaks its names into the surrounding scope and converts to `int` silently. `enum class` keeps names scoped behind `Level::` and refuses silent conversion. Use `enum class` in new code.
+
+**Forgetting the semicolon after a struct.** `struct Student { ... }` needs a `;` after the closing brace. The compiler error points somewhere confusing. Check that semicolon first.
+
+**Uninitialised members.** Give members default values in the definition, or initialise every object in braces. Garbage GPA values are not a good look.
+
+**Using magic numbers instead of enum names.** `if (level == 2)` means nothing to a reader. `if (level == Level::Junior)` explains itself.
+
+## Thinking questions
+
+- When should a group of values be a struct, and when should they stay separate variables?
+- Why does `enum class` refuse to compare with an `int`? Is that annoying or protective?
+- What would you add to `Student` next: a list of courses, or an ID? How would you store it?
+
+## Practice
+
+1. Define a `Book` struct with title, author, year, and price, create two books, and print them.
+2. Define an enum class for traffic light colours, and write a function that prints what a driver should do for each colour.
+3. Make an array of three `Student` structs, fill them, and print the one with the highest GPA.
+
+## Task
+
+Do [Task 11](../tasks/task11.md) - a student record manager with structs and enums.

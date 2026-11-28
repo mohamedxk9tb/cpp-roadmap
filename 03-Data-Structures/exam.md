@@ -1,279 +1,108 @@
-# Data Structures Final Exam (Up to Deque)
+# Exam - 03 Data Structures
+
+Closed book. No peeking at the notes until you finish. Time: 90 minutes. Total: 100 marks.
 
-## Navigation
+## Part A - Multiple Choice (10 questions, 3 marks each = 30)
 
-- Previous: [Task 5 - Deque](tasks/task5-deque.md)
+Choose one answer per question.
 
----
+**1.** Accessing `arr[500]` in an array of 1000 ints is:
+- a) O(n)
+- b) O(1)
+- c) O(log n)
+- d) O(n log n)
 
-## Instructions
+**2.** Which operation is O(1) for a singly linked list if you already hold a pointer to the node?
+- a) Finding the 100th node
+- b) Inserting a node right after that node
+- c) Searching for a value
+- d) Finding the last node
 
-- Time: 2 hours  
-- Do NOT use STL unless stated  
-- Focus on logic and correctness  
-- Write clean and readable code  
+**3.** A stack is best described as:
+- a) First in, first out
+- b) Last in, first out
+- c) Sorted order
+- d) Random access
 
----
+**4.** Which structure serves requests in the order they arrived?
+- a) Stack
+- b) Queue
+- c) Binary search tree
+- d) Hash table
 
-# Section 1: Theory (5 Questions)
+**5.** A deque supports:
+- a) Push and pop at the back only
+- b) Push and pop at the front only
+- c) Push and pop at both ends
+- d) Access by key only
 
-### Q1
-Explain the difference between:
-- Array vs Linked List  
-- Stack vs Queue  
-Give use cases for each.
+**6.** You need fast lookup by key, and you do not care about order. Best pick?
+- a) `std::map`
+- b) `std::vector`
+- c) `std::unordered_map`
+- d) `std::set`
 
----
+**7.** In-order traversal of a binary search tree prints the values in:
+- a) Random order
+- b) Reverse sorted order
+- c) Sorted order
+- d) Insertion order
 
-### Q2
-Why is insertion in arrays O(n) but O(1) in linked lists?
+**8.** Two different keys land in the same hash bucket. This is called:
+- a) A rehash
+- b) A collision
+- c) A load factor
+- d) An overflow
 
----
+**9.** Load factor is defined as:
+- a) Buckets divided by entries
+- b) Entries divided by buckets
+- c) Collisions divided by buckets
+- d) Hash value divided by table size
 
-### Q3
-Explain circular queue and why it is better than a simple queue.
+**10.** Inserting 1, 2, 3, 4, 5 in order into a plain BST (no balancing) gives search time of:
+- a) O(1)
+- b) O(log n)
+- c) O(n)
+- d) O(n log n)
 
----
+## Part B - Short Answer (5 questions, 6 marks each = 30)
 
-### Q4
-What are the advantages and disadvantages of using deque?
+**1.** Explain, in your own words, why inserting in the middle of an array is O(n) while inserting after a known node in a linked list is O(1). Give a real-life example for each. (6)
 
----
+**2.** A text editor has undo and redo. Which structure fits undo, and why? What goes wrong if you use a queue for undo instead? (6)
 
-### Q5
-Explain time complexity of:
-- Access in array vs linked list  
-- Searching in unsorted array vs linked list  
-- Deleting from beginning of array vs linked list  
+**3.** Compare `std::map` and `std::unordered_map`. When would you pick each one? Give one concrete use case for each. (6)
 
----
+**4.** A hash table has 10 buckets and 8 entries. What is its load factor? What happens as the load factor keeps rising, and how does rehashing fix it? (6)
 
-# Section 2: What Will Be The Output
+**5.** You have a million records and you search by ID all day. A friend suggests a linked list "because inserts are fast". Is that good advice? Explain your answer with Big-O, and say what you would use instead. (6)
 
-### Q6
-```cpp
-int arr[] = {1,2,3,4};
-cout << arr[2];
-```
+## Part C - Coding (3 tasks, 40 marks total)
 
----
+**Task 1 - Implement a stack from scratch (12 marks)**
+Write a C++ class `Stack` using a dynamic array or a linked list, not `std::stack`. It must support `push`, `pop`, `top`, `isEmpty`, and `size`. Handle overflow and underflow without crashing. Show a small `main` that pushes 1, 2, 3 and pops them all, printing each popped value.
 
-### Q7
-```cpp
-int arr[3];
-cout << arr[1];
-```
+**Task 2 - Reverse a linked list (13 marks)**
+Write a function that reverses a singly linked list in place, using O(1) extra space. Include the `Node` definition, the reverse function, and a `main` that builds 1 -> 2 -> 3 -> 4, reverses it, and prints 4 -> 3 -> 2 -> 1. Free the memory at the end.
 
-- What happens?
+**Task 3 - Bracket checker (15 marks)**
+Write a program that reads a string and checks whether its brackets `()`, `[]`, `{}` are balanced, using a stack you implement or `std::stack`. It must handle `({[]})` as balanced, `([)]` as not balanced, and an empty string as balanced. Explain in a short comment why a stack is the right structure for this job.
 
----
+## Marking scheme (out of 100)
 
-### Q8
-```cpp
-int arr[] = {1,2,3};
-for(int i = 0; i < 3; i++){
-    cout << arr[i];
-}
-```
+| Part | Marks |
+|------|-------|
+| Part A - MCQs (10 x 3) | 30 |
+| Part B - Short answer (5 x 6) | 30 |
+| Part C - Task 1 stack | 12 |
+| Part C - Task 2 reverse list | 13 |
+| Part C - Task 3 bracket checker | 15 |
+| **Total** | **100** |
 
----
+Pass mark: 60. If you score under 60, redo the notes for the parts you missed and sit the exam again. If you score over 85, move on to the problems in `problems/hard.md` and try to break your own solutions.
 
-### Q9
-```cpp
-int arr[] = {1,2,3};
-cout << *(arr + 1);
-```
+## Prev / Next
 
----
-
-### Q10
-```cpp
-int x = 5;
-int* p = &x;
-cout << *p;
-```
-
----
-
-### Q11
-```cpp
-int x = 5;
-int* p = &x;
-*p = 20;
-cout << x;
-```
-
----
-
-### Q12
-```cpp
-int arr[] = {1,2,3};
-cout << arr[5];
-```
-
-- What happens?
-
----
-
-### Q13
-```cpp
-int x = 5;
-int* p = &x;
-cout << p;
-```
-
-- What is printed?
-
----
-
-# Section 3: Implementation (Core)
-
-### Q14: Array Toolkit
-
-Implement:
-- reverse array  
-- find max  
-- rotate array by k  
-
-Handle:
-- empty array  
-- k > size  
-
----
-
-### Q15: Linked List Manager
-
-Implement:
-- insert at beginning  
-- insert at end  
-- delete by value  
-- reverse list  
-
-Handle:
-- empty list  
-- deleting non-existing value  
-
----
-
-### Q16: Stack (Array)
-
-Implement:
-- push  
-- pop  
-- peek  
-
-Then:
-- Check if parentheses are valid  
-
-Handle:
-- empty stack  
-- overflow  
-
----
-
-### Q17: Queue (Circular)
-
-Implement:
-- enqueue  
-- dequeue  
-- display  
-
-Handle:
-- full queue  
-- empty queue  
-
----
-
-### Q18: Deque
-
-Implement:
-- push_front  
-- push_back  
-- pop_front  
-- pop_back  
-
----
-
-# Section 4: Problem Solving (Thinking)
-
-### Q19: Remove Duplicates
-
-Given array:
-1 2 2 3 4 4 5  
-
-Remove duplicates WITHOUT extra array.
-
----
-
-### Q20: Balanced Parentheses
-
-Check if string is valid using stack.
-
----
-
-### Q21: Next Greater Element
-
-Given array, find next greater element for each item.
-
----
-
-# Section 5: Design (Real System)
-
-### Q22: Browser History System
-
-Design system:
-
-- visit(url)  
-- back(steps)  
-- forward(steps)  
-
-Constraints:
-- max history = 100  
-- cannot exceed bounds  
-
----
-
-# Section 6: Challenge (Hard)
-
-### Q23
-
-Design a stack that supports:
-
-- push  
-- pop  
-- getMin  
-- getMax  
-
-All in O(1)
-
----
-
-## Evaluation Criteria
-
-| Criteria     | Description                       |
-| ------------ | --------------------------------- |
-| Logic        | Correct thinking                  |
-| Correctness  | All operations work properly      |
-| Complexity   | Efficient solution                |
-| Code Quality | Clean, readable code              |
-| Edge Cases   | Handles boundary conditions       |
-
----
-
-## Result
-
-- 90%+ → Strong  
-- 70–89% → Good  
-- 50–69% → Needs improvement  
-- <50% → Re-study  
-
----
-
-## Next Step
-
-🎉 You completed the C++ Roadmap!
-
-Consider moving to:
-- Advanced Data Structures  
-- Algorithms  
-- Competitive Programming  
+- Prev: [02 - OOP exam](../02-OOP/exam.md)
+- Next: 04 - Algorithms exam (planned - not in this repo yet)

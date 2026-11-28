@@ -1,395 +1,112 @@
-# Static Members
+# 08 - Static Members
 
-## Navigation
+## A real-life hook
 
-- Previous: [07 - Destructors](07-destructors.md)
-- Next: [09 - Operator Overloading](09-operator-overloading.md)
+A university keeps a count of how many students are enrolled. That number does not belong to any single student. It belongs to the university itself, or in code, to the class. Every student object can read it, but there is only one copy of it.
 
----
+Static members are the class-level facts and functions: shared by all objects, owned by none of them.
 
-## Overview
+## The idea in one paragraph
 
-Static members belong to the class rather than to any specific object. They are shared across all objects of the class and can be accessed without creating an instance. Static members are useful for maintaining class-wide data and functionality.
-
----
-
-## Explanation
-
-### Static Variables
-
-A static variable is shared among all objects of a class. It is initialized once and persists throughout the program.
+A static data member exists once per class, not once per object. All objects share it. A static member function can be called without an object, but it can only touch static members, because there is no single object for it to read from. A classic use is counting live objects, or holding a value that is the same for everyone, like a maximum class size.
 
 ```cpp
 #include <iostream>
-using namespace std;
-
-class Counter {
-private:
-    int count;  // Instance variable
-    static int totalCount;  // Static variable
-
-public:
-    Counter() {
-        count = 0;
-        totalCount++;
-        cout << "Object created. Total objects: " << totalCount << endl;
-    }
-
-    ~Counter() {
-        totalCount--;
-        cout << "Object destroyed. Total objects: " << totalCount << endl;
-    }
-
-    void increment() {
-        count++;
-    }
-
-    int getCount() {
-        return count;
-    }
-
-    static int getTotalCount() {
-        return totalCount;
-    }
-};
-
-// Definition and initialization of static member
-int Counter::totalCount = 0;
-
-int main() {
-    cout << "Initial total: " << Counter::getTotalCount() << endl;
-
-    Counter c1;
-    Counter c2;
-    Counter c3;
-
-    c1.increment();
-    c1.increment();
-    c2.increment();
-
-    cout << "\nObject 1 count: " << c1.getCount() << endl;
-    cout << "Object 2 count: " << c2.getCount() << endl;
-    cout << "Object 3 count: " << c3.getCount() << endl;
-
-    cout << "\nTotal objects: " << Counter::getTotalCount() << endl;
-
-    return 0;
-}
-```
-
-### Static Methods
-
-Static methods belong to the class rather than to any object. They can be called without creating an object and can only access static members.
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class MathUtils {
-public:
-    static int max(int a, int b) {
-        return (a > b) ? a : b;
-    }
-
-    static int min(int a, int b) {
-        return (a < b) ? a : b;
-    }
-
-    static int abs(int x) {
-        return (x < 0) ? -x : x;
-    }
-
-    static double power(double base, int exp) {
-        double result = 1.0;
-        for (int i = 0; i < exp; i++) {
-            result *= base;
-        }
-        return result;
-    }
-};
-
-int main() {
-    // Call static methods without creating object
-    cout << "Max: " << MathUtils::max(10, 20) << endl;
-    cout << "Min: " << MathUtils::min(10, 20) << endl;
-    cout << "Abs: " << MathUtils::abs(-15) << endl;
-    cout << "Power: " << MathUtils::power(2, 5) << endl;
-
-    return 0;
-}
-```
-
-### Static Class Variables
-
-```cpp
-#include <iostream>
-using namespace std;
+#include <string>
 
 class Student {
 private:
-    string name;
-    int id;
-    static int nextId;  // Shared counter for IDs
+    std::string name;
     static int totalStudents;
 
 public:
-    Student(string n) : name(n) {
-        id = nextId++;
-        totalStudents++;
-        cout << "Student created: " << name << " (ID: " << id << ")" << endl;
+    explicit Student(std::string n) : name(n) {
+        ++totalStudents;
     }
 
     ~Student() {
-        totalStudents--;
-        cout << "Student removed: " << name << endl;
+        --totalStudents;
     }
 
-    void display() {
-        cout << "Name: " << name << ", ID: " << id << endl;
-    }
-
-    static int getTotalStudents() {
+    static int getTotal() {
         return totalStudents;
+    }
+
+    void introduce() const {
+        std::cout << name << " is one of "
+                  << totalStudents << " students.\n";
     }
 };
 
-int Student::nextId = 1000;  // Start IDs from 1000
 int Student::totalStudents = 0;
 
 int main() {
-    cout << "Initial students: " << Student::getTotalStudents() << endl;
+    std::cout << "At start: " << Student::getTotal() << "\n";
 
-    Student s1("Alice");
-    Student s2("Bob");
-    Student s3("Charlie");
+    Student s1{"Sara"};
+    Student s2{"Omar"};
+    s1.introduce();
+    s2.introduce();
+    std::cout << "Total: " << Student::getTotal() << "\n";
 
-    cout << "\nTotal students: " << Student::getTotalStudents() << endl;
-
-    s1.display();
-    s2.display();
-    s3.display();
-
-    return 0;
+    {
+        Student s3{"Mona"};
+        std::cout << "Inside block: " << Student::getTotal() << "\n";
+    }
+    std::cout << "After block: " << Student::getTotal() << "\n";
 }
 ```
 
-### Static Constants
+Expected output:
 
-```cpp
-#include <iostream>
-using namespace std;
-
-class Configuration {
-public:
-    static const int MAX_USERS = 100;
-    static const int MAX_CONNECTIONS = 50;
-    static const string DEFAULT_THEME;
-
-    static void displayLimits() {
-        cout << "Max Users: " << MAX_USERS << endl;
-        cout << "Max Connections: " << MAX_CONNECTIONS << endl;
-        cout << "Default Theme: " << DEFAULT_THEME << endl;
-    }
-};
-
-// Definition for static const string
-const string Configuration::DEFAULT_THEME = "light";
-
-int main() {
-    Configuration::displayLimits();
-
-    return 0;
-}
+```
+At start: 0
+Sara is one of 2 students.
+Omar is one of 2 students.
+Inside block: 3
+After block: 2
 ```
 
-### Singleton Pattern with Static
+### Walkthrough, line by line
 
-```cpp
-#include <iostream>
-using namespace std;
+- `static int totalStudents;` inside the class only declares the member. It does not create storage for it.
+- `int Student::totalStudents = 0;` outside the class defines it and sets it to 0. Forget this line and the linker will complain about an undefined reference. I have stared at that linker error more than once.
+- The constructor does `++totalStudents`. The destructor does `--totalStudents`. Together they keep an honest live count.
+- `Student::getTotal()` calls the static function through the class name, with no object at all. That works before any student exists.
+- `s3` is created inside a block. When the block ends, `s3` is destroyed, the count drops from 3 back to 2, and the output proves it.
+- A static function cannot use `name`, because `name` belongs to a specific student and the static function has no specific student. Try it and the compiler will say so.
 
-class Database {
-private:
-    static Database* instance;
-    string connectionString;
+Static is also useful for constants shared by the class, like `static constexpr int maxStudents = 500;`. A `constexpr` static can be initialized inside the class, no outside definition needed.
 
-    // Private constructor
-    Database() {
-        connectionString = "localhost:3306";
-        cout << "Database connection established" << endl;
-    }
-
-public:
-    static Database* getInstance() {
-        if (instance == nullptr) {
-            instance = new Database();
-        }
-        return instance;
-    }
-
-    void query(string sql) {
-        cout << "Executing: " << sql << endl;
-    }
-
-    static void close() {
-        if (instance != nullptr) {
-            delete instance;
-            instance = nullptr;
-            cout << "Database connection closed" << endl;
-        }
-    }
-};
-
-Database* Database::instance = nullptr;
-
-int main() {
-    Database* db1 = Database::getInstance();
-    Database* db2 = Database::getInstance();
-
-    cout << "Same instance? " << (db1 == db2 ? "Yes" : "No") << endl;
-
-    db1->query("SELECT * FROM users");
-    db2->query("INSERT INTO users VALUES (1, 'John')");
-
-    Database::close();
-
-    return 0;
-}
-```
-
-### Static Factory Method
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Shape {
-private:
-    string type;
-    static int shapeCount;
-
-    // Private constructor
-    Shape(string t) : type(t) {
-        shapeCount++;
-    }
-
-public:
-    static Shape* createCircle(double radius) {
-        return new Shape("Circle");
-    }
-
-    static Shape* createRectangle(double width, double height) {
-        return new Shape("Rectangle");
-    }
-
-    static Shape* createTriangle(double base, double height) {
-        return new Shape("Triangle");
-    }
-
-    ~Shape() {
-        shapeCount--;
-    }
-
-    void display() {
-        cout << "Shape type: " << type << endl;
-    }
-
-    static int getShapeCount() {
-        return shapeCount;
-    }
-};
-
-int Shape::shapeCount = 0;
-
-int main() {
-    cout << "Initial shapes: " << Shape::getShapeCount() << endl;
-
-    Shape* s1 = Shape::createCircle(5.0);
-    Shape* s2 = Shape::createRectangle(4.0, 6.0);
-    Shape* s3 = Shape::createTriangle(3.0, 4.0);
-
-    s1->display();
-    s2->display();
-    s3->display();
-
-    cout << "\nTotal shapes: " << Shape::getShapeCount() << endl;
-
-    delete s1;
-    delete s2;
-    delete s3;
-
-    cout << "After deletion: " << Shape::getShapeCount() << endl;
-
-    return 0;
-}
-```
-
----
-
-## Visualization
+## A picture of it
 
 ```mermaid
-flowchart TB
-    A[Static Members] --> B[Static Variable]
-    A --> C[Static Method]
-
-    B --> D[Class-level data]
-    B --> E[Shared across objects]
-    B --> F[One copy per class]
-
-    C --> G[No object needed]
-    C --> H[Can access static only]
-    C --> I[Factory methods]
+classDiagram
+    class Student {
+        -string name
+        -static int totalStudents
+        +Student(name)
+        +~Student()
+        +static getTotal() int
+        +introduce()
+    }
 ```
 
----
+One box per object holds `name`. The `totalStudents` box sits beside the class itself, shared by all of them.
 
-## Advantages
+## Common mistakes
 
-| Advantage            | Description                        |
-| -------------------- | ---------------------------------- |
-| Class-level data     | Shared state across all objects    |
-| No object needed     | Call methods without instantiation |
-| Singleton pattern    | Control object creation            |
-| Counters and configs | Track class-wide information       |
+1. **Forgetting the outside definition.** The declaration inside the class is not enough for a non-constexpr static data member. The linker error is the clue.
+2. **Using a non-static member inside a static function.** There is no `this` in a static function. Pass the object in as a parameter if you need one.
+3. **Using static as a shortcut for a global variable.** A static member is still global state in disguise. It is fine for a count or a constant. It is a bad habit for everything else, because hidden shared state makes code hard to test.
+4. **Thread safety.** If two threads create students at the same time, `++totalStudents` can race. In real multi-threaded code, that counter needs protection. For this section, just know the risk exists.
 
----
+## Practice
 
-## Disadvantages
+1. Add `static constexpr int maxStudents = 3;` and refuse to create a fourth student in a sensible way. Where would that check live?
+2. Add a static function that prints the total. Can it also print a student's name? Why not?
+3. Count how many `Book` objects from note 06 exist at a given time, using the same pattern.
 
-| Disadvantage       | Description                          |
-| ------------------ | ------------------------------------ |
-| Global state       | Can lead to coupling between objects |
-| Testing difficulty | Hard to test in isolation            |
-| Thread safety      | Need careful synchronization         |
-| Memory persistence | Exists for entire program duration   |
+## Try it yourself
 
----
-
-## Common Mistakes
-
-1. **Forgetting to define static member** - Linker error
-2. **Accessing non-static from static** - Compilation error
-3. **Using static for everything** - Poor design
-4. **Not initializing static members** - Undefined behavior
-5. **Thread safety issues** - Race conditions in multithreading
-
----
-
-## Thinking Questions
-
-1. What is the difference between static and instance variables?
-2. Why can static methods only access static members?
-3. What is the singleton pattern and when is it used?
-4. How do you initialize static member variables?
-5. Why are static members useful for counting objects?
-
----
-
-## Practice Problems
-
-1. Create a class that tracks how many objects have been created and destroyed.
-2. Create a configuration class with static constants for app settings.
-3. Implement a simple logger class that uses static methods.
-4. Create a class that generates unique IDs using a static counter.
-5. Implement a simple connection pool using static members.
+Work through [Task 8](../tasks/task8-static.md).

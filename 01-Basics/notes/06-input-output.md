@@ -1,225 +1,174 @@
-# Input and Output
+# 06 - Input / Output
 
-## Navigation
+## A real-life hook
 
-- Previous: [05 - Functions](05-functions.md)
-- Next: [07 - Strings](07-strings.md)
+A program that never listens is a poster, not a tool. It shows the same thing to everyone. Input is what turns it into a conversation. The user types something, the program reacts, and suddenly the same code feels personal.
 
----
+I still remember the first time a program printed my own name back at me. It was a tiny thing, five lines, but it felt alive in a way a hardcoded print never did.
 
-## Overview
-
-Input and output (I/O) operations are fundamental to any program. C++ provides multiple ways to handle I/O, including the standard iostream library for console I/O and file stream classes for file I/O.
-
----
-
-## Explanation
-
-### Standard Input/Output Streams
-
-C++ uses stream classes to handle input and output. The main stream objects are:
-
-- `cin` - standard input (keyboard)
-- `cout` - standard output (screen)
-- `cerr` - standard error (screen)
-- `clog` - standard error with buffering
-
-### Output with cout
-
-The `cout` object is used for output. Use the insertion operator `<<` to send data to the output stream.
+## Output with cout
 
 ```cpp
 #include <iostream>
-using namespace std;
 
 int main() {
-    int age = 25;
-    string name = "John";
+    std::cout << "Hello, world!\n";
+    std::cout << "I am " << 20 << " years old.\n";
 
-    cout << "Name: " << name << endl;
-    cout << "Age: " << age << endl;
-
+    double price = 12.5;
+    std::cout << "Price: $" << price << "\n";
     return 0;
 }
 ```
 
-### Input with cin
+`std::cout` sends text to the screen. `<<` chains pieces together, text and variables in one line. `"\n"` is a newline. `std::endl` also ends a line, but it flushes the output each time, which is slower. Prefer `"\n"` unless you have a reason to flush.
 
-The `cin` object is used for input. Use the extraction operator `>>` to read data from the input stream.
+Expected output:
+
+```text
+Hello, world!
+I am 20 years old.
+Price: $12.5
+```
+
+## Input with cin
 
 ```cpp
 #include <iostream>
-using namespace std;
+#include <string>
 
 int main() {
-    int number;
-    cout << "Enter a number: ";
-    cin >> number;
-    cout << "You entered: " << number << endl;
+    std::string name;
+    int age = 0;
 
+    std::cout << "Enter your name: ";
+    std::cin >> name;
+    std::cout << "Enter your age: ";
+    std::cin >> age;
+
+    std::cout << "Hello " << name << ", you are " << age << " years old.\n";
     return 0;
 }
 ```
 
-### Multiple Inputs
+`std::cin >> name` waits for the user to type and press Enter, then stores the input. `>>` is the extraction operator, the mirror of `<<`. The prompt printed before it matters more than people think. Without a prompt, the program sits silently and the user has no idea it is waiting.
 
-You can chain multiple inputs or outputs:
+Sample run:
+
+```text
+Enter your name: Sara
+Enter your age: 21
+Hello Sara, you are 21 years old.
+```
+
+## The space problem, and getline
+
+Here is the trap. `cin >> name` stops at the first space. Type "Sara Ahmed" and `name` gets only "Sara". The rest stays in the input buffer and messes up the next read.
 
 ```cpp
 #include <iostream>
-using namespace std;
+#include <string>
 
 int main() {
-    int a, b, c;
-    cin >> a >> b >> c;  // Read three numbers
-    cout << a << " " << b << " " << c << endl;
+    std::string fullName;
 
+    std::cout << "Enter your full name: ";
+    std::getline(std::cin, fullName);
+
+    std::cout << "Hello, " << fullName << "!\n";
     return 0;
 }
 ```
 
-### Formatted Output
+`std::getline(std::cin, fullName)` reads the whole line, spaces included. Use it whenever the input can contain spaces. One more trap: after `cin >> age`, a newline is left in the buffer, and a `getline` straight after it reads that empty newline instead of the real line. Fix it with `std::cin.ignore();` before the `getline`, or better, read everything with `getline` and convert numbers yourself in small programs.
 
-Control the output format using manipulators:
+Sample run:
+
+```text
+Enter your full name: Sara Ahmed
+Hello, Sara Ahmed!
+```
+
+## Checking that input worked
+
+Users type the wrong thing. They type "abc" where a number belongs. If you do not check, `cin` fails silently and your variable keeps its old value while the program carries on as if nothing happened.
 
 ```cpp
 #include <iostream>
+
+int main() {
+    int age = 0;
+
+    std::cout << "Enter your age: ";
+    if (!(std::cin >> age)) {
+        std::cout << "That was not a number. Try again.\n";
+        return 1;
+    }
+
+    std::cout << "Age: " << age << "\n";
+    return 0;
+}
+```
+
+`if (!(std::cin >> age))` tests the stream itself. If the read fails, the condition is true. Returning 1 from `main` signals an error to the operating system, while 0 means success. In a real program you would clear the error and ask again in a loop. Note 03 showed the loop shape for that.
+
+## Formatting numbers
+
+```cpp
 #include <iomanip>
-using namespace std;
+#include <iostream>
 
 int main() {
     double pi = 3.14159265;
-
-    cout << fixed << setprecision(2) << pi << endl;  // 3.14
-    cout << setw(10) << right << 42 << endl;        //        42
-    cout << hex << 255 << endl;                     // ff
-    cout << oct << 64 << endl;                      // 100
-
+    std::cout << std::fixed << std::setprecision(2) << pi << "\n";
+    std::cout << std::setw(10) << 42 << "|\n";
     return 0;
 }
 ```
 
-### File Input/Output
+`std::fixed` with `std::setprecision(2)` prints two digits after the decimal point. `std::setw(10)` pads the next output to ten characters wide. These live in `<iomanip>`. Money, tables, and reports all need them sooner or later.
 
-Use fstream classes for file operations:
+Expected output:
 
-```cpp
-#include <fstream>
-#include <iostream>
-using namespace std;
-
-int main() {
-    // Writing to a file
-    ofstream outFile("data.txt");
-    outFile << "Hello, World!" << endl;
-    outFile.close();
-
-    // Reading from a file
-    ifstream inFile("data.txt");
-    string line;
-    while (getline(inFile, line)) {
-        cout << line << endl;
-    }
-    inFile.close();
-
-    return 0;
-}
+```text
+3.14
+        42|
 ```
 
-### String Streams
-
-Use stringstream for string manipulation:
-
-```cpp
-#include <sstream>
-#include <iostream>
-using namespace std;
-
-int main() {
-    stringstream ss;
-    ss << "Age: " << 25 << " | Year: " << 2024;
-
-    string result = ss.str();
-    cout << result << endl;
-
-    // Parse from stringstream
-    int age;
-    string temp;
-    ss >> temp >> age;  // Extracts "Age:" then 25
-
-    return 0;
-}
-```
-
----
-
-## Visualization
+## Flow
 
 ```mermaid
 flowchart TD
-    A[User Input] --> B[cin stream]
-    B --> C[Extraction Operator >>]
-    C --> D[Program Variables]
-    D --> E[Insertion Operator <<]
-    E --> F[cout stream]
-    F --> G[Screen Output]
-
-    H[Program Data] --> I[Insertion Operator <<]
-    I --> J[File Stream]
-    J --> K[Disk File]
-
-    L[Disk File] --> M[File Stream]
-    M --> N[Extraction Operator >>]
-    N --> O[Program Variables]
+    A[Print prompt] --> B[User types input]
+    B --> C{Read succeeded?}
+    C -- Yes --> D[Use the value]
+    C -- No --> E[Print error]
+    E --> F[Ask again or exit]
+    D --> G[Print result]
 ```
 
----
+## Common mistakes
 
-## Advantages
+**No prompt before input.** The program looks frozen. Always print what you want before you read it.
 
-| Advantage       | Description                                            |
-| --------------- | ------------------------------------------------------ |
-| Type safety     | C++ streams are type-safe compared to C's printf/scanf |
-| Extensibility   | Can overload << and >> for custom types                |
-| Object-oriented | Uses classes and objects for I/O operations            |
-| Formatted I/O   | Built-in manipulators for formatting                   |
-| Buffering       | Efficient I/O through buffering                        |
+**Mixing `cin >>` and `getline` without clearing the buffer.** The leftover newline eats your next line. This is the single most reported beginner bug in C++ input, and now you know it exists before it bites you.
 
----
+**Ignoring failed input.** Check the stream, especially when the input comes from a user who is in a hurry.
 
-## Disadvantages
+**Using `endl` everywhere.** It works, but it is slower than `"\n"` because it flushes each time. In a loop printing a thousand lines, you will feel the difference.
 
-| Disadvantage   | Description                             |
-| -------------- | --------------------------------------- |
-| Performance    | Slightly slower than C's printf/scanf   |
-| Complexity     | More verbose for simple operations      |
-| Learning curve | Manipulators and flags can be confusing |
+## Thinking questions
 
----
+- Why does `cin >>` stop at a space? What kind of input is it designed for?
+- What should a program do when input fails: exit, or ask again? What changes your answer?
+- When would you want to flush output right away instead of letting it buffer?
 
-## Common Mistakes
+## Practice
 
-1. **Forgetting to include `<iostream>`** - Compilation error
-2. **Using `>>` with string containing spaces** - Use `getline()` instead
-3. **Not checking stream state** - Input can fail silently
-4. **Mixing C and C++ I/O** - Can cause buffering issues
-5. **Not closing file streams** - Resource leak
+1. Ask for two numbers and print their sum, difference, product, and quotient with two decimal places.
+2. Ask for a full name and age, using `getline` for the name, and print a greeting. Handle the buffer correctly.
+3. Ask for a number until the user enters a valid one, using a loop and a stream check.
 
----
+## Task
 
-## Thinking Questions
-
-1. What is the difference between `cout` and `cerr`?
-2. How would you read an entire line including spaces?
-3. Why is `endl` different from using `\n`?
-4. How do file streams handle errors?
-5. What is the purpose of string streams?
-
----
-
-## Practice Problems
-
-1. Write a program that takes a name and age from user and displays them.
-2. Create a program that writes your personal info to a file and reads it back.
-3. Write a program that formats a number as currency (2 decimal places).
-4. Create a program that counts words in a sentence using stringstream.
+Do [Task 6](../tasks/task6.md) - a small survey program that reads mixed input cleanly.

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="Class blueprint to objects">
+  <style>
+    .bg { fill: #0B1F3A; }
+    .panel { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 10; }
+    .title { fill: #FFFFFF; font: bold 24px sans-serif; }
+    .sub { fill: #C8DCF0; font: 16px sans-serif; }
+    .code { fill: #FFFFFF; font: bold 17px monospace; }
+    .code2 { fill: #C8DCF0; font: 15px monospace; }
+    .label { fill: #F0C850; font: bold 15px sans-serif; }
+    .note { fill: #8FA8C0; font: 14px sans-serif; }
+    .arrow { stroke: #50C878; stroke-width: 3; fill: none; marker-end: url(#ah); }
+    .arrowR { stroke: #E6505A; stroke-width: 3; fill: none; marker-end: url(#ahR); }
+    .arrowB { stroke: #659AD2; stroke-width: 3; fill: none; marker-end: url(#ahB); }
+    .box { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 8; }
+    .boxG { fill: #14402A; stroke: #50C878; stroke-width: 2; rx: 8; }
+    .boxR { fill: #40141C; stroke: #E6505A; stroke-width: 2; rx: 8; }
+    .boxO { fill: #40301A; stroke: #F08C3C; stroke-width: 2; rx: 8; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#50C878"/></marker>
+    <marker id="ahR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#E6505A"/></marker>
+    <marker id="ahB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#659AD2"/></marker>
+  </defs>
+  <rect width="800" height="480" class="bg"/>
+
+  <text x="40" y="45" class="title">Class = blueprint, Object = the thing built</text>
+  <rect x="60" y="80" width="300" height="210" class="panel"/>
+  <text x="210" y="115" text-anchor="middle" class="label">BLUEPRINT — class Player</text>
+  <text x="90" y="150" class="code2">string name;</text>
+  <text x="90" y="180" class="code2">int health = 100;</text>
+  <text x="90" y="210" class="code2">void takeDamage(int n);</text>
+  <text x="90" y="240" class="code2">void heal();</text>
+  <text x="90" y="270" class="note">// no memory yet — just a plan</text>
+  <path d="M 365 185 L 440 185" class="arrow"/>
+  <text x="402" y="170" text-anchor="middle" class="note">new</text>
+  <rect x="450" y="90" width="130" height="90" class="boxG"/><text x="515" y="125" text-anchor="middle" class="code">hero</text><text x="515" y="152" text-anchor="middle" class="code2">name: "Aya"</text><text x="515" y="172" text-anchor="middle" class="code2">health: 100</text>
+  <rect x="450" y="200" width="130" height="90" class="boxG"/><text x="515" y="235" text-anchor="middle" class="code">boss</text><text x="515" y="262" text-anchor="middle" class="code2">name: "Korg"</text><text x="515" y="282" text-anchor="middle" class="code2">health: 500</text>
+  <rect x="620" y="90" width="130" height="90" class="boxG"/><text x="685" y="125" text-anchor="middle" class="code">npc</text><text x="685" y="152" text-anchor="middle" class="code2">name: "Mira"</text><text x="685" y="172" text-anchor="middle" class="code2">health: 40</text>
+  <text x="40" y="340" class="sub">Same class, different objects — each has its own copy of the data,</text>
+  <text x="40" y="370" class="sub">but they all share the same member functions.</text>
+  <text x="40" y="420" class="note">Player hero("Aya");  Player boss("Korg", 500);  // two objects, one blueprint</text>
+
+</svg>

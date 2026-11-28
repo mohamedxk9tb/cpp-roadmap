@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="RAII timeline">
+  <style>
+    .bg { fill: #0B1F3A; }
+    .panel { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 10; }
+    .title { fill: #FFFFFF; font: bold 24px sans-serif; }
+    .sub { fill: #C8DCF0; font: 16px sans-serif; }
+    .code { fill: #FFFFFF; font: bold 17px monospace; }
+    .code2 { fill: #C8DCF0; font: 15px monospace; }
+    .label { fill: #F0C850; font: bold 15px sans-serif; }
+    .note { fill: #8FA8C0; font: 14px sans-serif; }
+    .arrow { stroke: #50C878; stroke-width: 3; fill: none; marker-end: url(#ah); }
+    .arrowR { stroke: #E6505A; stroke-width: 3; fill: none; marker-end: url(#ahR); }
+    .arrowB { stroke: #659AD2; stroke-width: 3; fill: none; marker-end: url(#ahB); }
+    .box { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 8; }
+    .boxG { fill: #14402A; stroke: #50C878; stroke-width: 2; rx: 8; }
+    .boxR { fill: #40141C; stroke: #E6505A; stroke-width: 2; rx: 8; }
+    .boxO { fill: #40301A; stroke: #F08C3C; stroke-width: 2; rx: 8; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#50C878"/></marker>
+    <marker id="ahR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#E6505A"/></marker>
+    <marker id="ahB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#659AD2"/></marker>
+  </defs>
+  <rect width="800" height="480" class="bg"/>
+
+  <text x="40" y="45" class="title">RAII — resource lifetime follows object lifetime</text>
+  <line x1="80" y1="200" x2="740" y2="200" stroke="#659AD2" stroke-width="3"/>
+  <circle cx="150" cy="200" r="14" fill="#50C878"/><text x="150" y="150" text-anchor="middle" class="label">CONSTRUCTOR</text><text x="150" y="130" text-anchor="middle" class="code2">acquires</text>
+  <circle cx="400" cy="200" r="14" fill="#659AD2"/><text x="400" y="150" text-anchor="middle" class="label">OBJECT ALIVE</text><text x="400" y="130" text-anchor="middle" class="code2">resource in use</text>
+  <circle cx="650" cy="200" r="14" fill="#E6505A"/><text x="650" y="150" text-anchor="middle" class="label">DESTRUCTOR</text><text x="650" y="130" text-anchor="middle" class="code2">releases</text>
+  <rect x="80" y="260" width="300" height="90" class="box"/><text x="230" y="295" text-anchor="middle" class="code">File f("data.txt");</text><text x="230" y="322" text-anchor="middle" class="code2">opens the file</text>
+  <rect x="420" y="260" width="300" height="90" class="boxR"/><text x="570" y="295" text-anchor="middle" class="code">// scope ends → ~File()</text><text x="570" y="322" text-anchor="middle" class="code2">closes it — even on throw!</text>
+  <text x="40" y="400" class="sub">No manual cleanup, no leaks on exceptions: the destructor always runs.</text>
+  <text x="40" y="430" class="note">That's why fstream, unique_ptr and lock_guard exist — acquire in ctor, release in dtor.</text>
+
+</svg>

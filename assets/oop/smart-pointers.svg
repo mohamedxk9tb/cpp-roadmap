@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="Smart pointers">
+  <style>
+    .bg { fill: #0B1F3A; }
+    .panel { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 10; }
+    .title { fill: #FFFFFF; font: bold 24px sans-serif; }
+    .sub { fill: #C8DCF0; font: 16px sans-serif; }
+    .code { fill: #FFFFFF; font: bold 17px monospace; }
+    .code2 { fill: #C8DCF0; font: 15px monospace; }
+    .label { fill: #F0C850; font: bold 15px sans-serif; }
+    .note { fill: #8FA8C0; font: 14px sans-serif; }
+    .arrow { stroke: #50C878; stroke-width: 3; fill: none; marker-end: url(#ah); }
+    .arrowR { stroke: #E6505A; stroke-width: 3; fill: none; marker-end: url(#ahR); }
+    .arrowB { stroke: #659AD2; stroke-width: 3; fill: none; marker-end: url(#ahB); }
+    .box { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 8; }
+    .boxG { fill: #14402A; stroke: #50C878; stroke-width: 2; rx: 8; }
+    .boxR { fill: #40141C; stroke: #E6505A; stroke-width: 2; rx: 8; }
+    .boxO { fill: #40301A; stroke: #F08C3C; stroke-width: 2; rx: 8; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#50C878"/></marker>
+    <marker id="ahR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#E6505A"/></marker>
+    <marker id="ahB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#659AD2"/></marker>
+  </defs>
+  <rect width="800" height="480" class="bg"/>
+
+  <text x="40" y="45" class="title">Smart pointers — ownership, written down</text>
+  <rect x="40" y="80" width="220" height="150" class="boxG"/><text x="150" y="115" text-anchor="middle" class="code">unique_ptr</text><text x="150" y="145" text-anchor="middle" class="code2">sole owner</text><text x="150" y="172" text-anchor="middle" class="code2">can't copy, can move</text><text x="150" y="200" text-anchor="middle" class="code2">dies → deletes object</text>
+  <rect x="290" y="80" width="220" height="150" class="box"/><text x="400" y="115" text-anchor="middle" class="code">shared_ptr</text><text x="400" y="145" text-anchor="middle" class="code2">shared ownership</text><text x="400" y="172" text-anchor="middle" class="code2">ref count: 2 owners</text><text x="400" y="200" text-anchor="middle" class="code2">last one out deletes</text>
+  <rect x="540" y="80" width="220" height="150" class="boxO"/><text x="650" y="115" text-anchor="middle" class="code">weak_ptr</text><text x="650" y="145" text-anchor="middle" class="code2">observes only</text><text x="650" y="172" text-anchor="middle" class="code2">does NOT count</text><text x="650" y="200" text-anchor="middle" class="code2">lock() to use safely</text>
+  <rect x="300" y="270" width="200" height="80" class="boxR"/><text x="400" y="305" text-anchor="middle" class="code">the object</text><text x="400" y="332" text-anchor="middle" class="code2">on the heap</text>
+  <path d="M 150 230 L 330 285" class="arrow"/><path d="M 400 230 L 400 268" class="arrowB"/><path d="M 650 230 L 470 285" class="arrow" />
+  <text x="400" y="400" text-anchor="middle" class="sub">Default to unique_ptr. Reach for shared_ptr only when ownership is truly shared.</text>
+  <text x="400" y="430" text-anchor="middle" class="note">weak_ptr breaks cycles: parent owns child (shared), child watches parent (weak).</text>
+
+</svg>

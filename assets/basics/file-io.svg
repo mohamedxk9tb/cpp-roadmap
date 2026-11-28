@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="File I/O flow">
+  <style>
+    .bg { fill: #0B1F3A; }
+    .panel { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 10; }
+    .title { fill: #FFFFFF; font: bold 24px sans-serif; }
+    .sub { fill: #C8DCF0; font: 16px sans-serif; }
+    .code { fill: #FFFFFF; font: bold 17px monospace; }
+    .code2 { fill: #C8DCF0; font: 15px monospace; }
+    .label { fill: #F0C850; font: bold 15px sans-serif; }
+    .note { fill: #8FA8C0; font: 14px sans-serif; }
+    .arrow { stroke: #50C878; stroke-width: 3; fill: none; marker-end: url(#ah); }
+    .arrowR { stroke: #E6505A; stroke-width: 3; fill: none; marker-end: url(#ahR); }
+    .arrowB { stroke: #659AD2; stroke-width: 3; fill: none; marker-end: url(#ahB); }
+    .box { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 8; }
+    .boxG { fill: #14402A; stroke: #50C878; stroke-width: 2; rx: 8; }
+    .boxR { fill: #40141C; stroke: #E6505A; stroke-width: 2; rx: 8; }
+    .boxO { fill: #40301A; stroke: #F08C3C; stroke-width: 2; rx: 8; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#50C878"/></marker>
+    <marker id="ahR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#E6505A"/></marker>
+    <marker id="ahB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#659AD2"/></marker>
+  </defs>
+  <rect width="800" height="480" class="bg"/>
+
+  <text x="40" y="45" class="title">File I/O — program ↔ file</text>
+  <rect x="60" y="130" width="180" height="110" class="boxG"/><text x="150" y="170" text-anchor="middle" class="code">Your program</text><text x="150" y="198" text-anchor="middle" class="code2">int main() { ... }</text>
+  <rect x="330" y="130" width="180" height="110" class="box"/><text x="420" y="165" text-anchor="middle" class="code">std::fstream</text><text x="420" y="192" text-anchor="middle" class="code2">ifstream / ofstream</text><text x="420" y="216" text-anchor="middle" class="code2">the bridge</text>
+  <rect x="600" y="130" width="140" height="110" class="boxO"/><text x="670" y="170" text-anchor="middle" class="code">data.txt</text><text x="670" y="198" text-anchor="middle" class="code2">on disk</text>
+  <path d="M 240 165 L 325 165" class="arrow"/><text x="282" y="150" text-anchor="middle" class="note">write &gt;&gt;</text>
+  <path d="M 325 210 L 240 210" class="arrowB"/><text x="282" y="235" text-anchor="middle" class="note">read &lt;&lt;</text>
+  <path d="M 510 165 L 595 165" class="arrow"/><path d="M 595 210 L 510 210" class="arrowB"/>
+  <text x="40" y="300" class="label">Typical flow:</text>
+  <text x="60" y="335" class="code2">1. std::ofstream out("data.txt");   // open for writing</text>
+  <text x="60" y="365" class="code2">2. out &lt;&lt; "hello";                  // write</text>
+  <text x="60" y="395" class="code2">3. std::ifstream in("data.txt");    // open for reading</text>
+  <text x="60" y="425" class="code2">4. in &gt;&gt; word;  out.close();      // read, then close</text>
+  <text x="40" y="460" class="note">Always check the stream opened (if (!file)) and close it — RAII does it for you when the fstream dies.</text>
+
+</svg>

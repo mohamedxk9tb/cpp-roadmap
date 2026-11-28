@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="Hash table with collision">
+  <style>
+    .bg { fill: #0B1F3A; }
+    .panel { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 10; }
+    .title { fill: #FFFFFF; font: bold 24px sans-serif; }
+    .sub { fill: #C8DCF0; font: 16px sans-serif; }
+    .code { fill: #FFFFFF; font: bold 17px monospace; }
+    .code2 { fill: #C8DCF0; font: 15px monospace; }
+    .label { fill: #F0C850; font: bold 15px sans-serif; }
+    .note { fill: #8FA8C0; font: 14px sans-serif; }
+    .arrow { stroke: #50C878; stroke-width: 3; fill: none; marker-end: url(#ah); }
+    .arrowR { stroke: #E6505A; stroke-width: 3; fill: none; marker-end: url(#ahR); }
+    .arrowB { stroke: #659AD2; stroke-width: 3; fill: none; marker-end: url(#ahB); }
+    .box { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 8; }
+    .boxG { fill: #14402A; stroke: #50C878; stroke-width: 2; rx: 8; }
+    .boxR { fill: #40141C; stroke: #E6505A; stroke-width: 2; rx: 8; }
+    .boxO { fill: #40301A; stroke: #F08C3C; stroke-width: 2; rx: 8; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#50C878"/></marker>
+    <marker id="ahR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#E6505A"/></marker>
+    <marker id="ahB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#659AD2"/></marker>
+  </defs>
+  <rect width="800" height="480" class="bg"/>
+
+  <text x="40" y="45" class="title">Hash table — keys → hash → buckets</text>
+  <rect x="60" y="100" width="130" height="60" class="boxG"/><text x="125" y="128" text-anchor="middle" class="code">"Aya"</text><text x="125" y="150" text-anchor="middle" class="note">key</text>
+  <rect x="60" y="180" width="130" height="60" class="boxG"/><text x="125" y="208" text-anchor="middle" class="code">"Korg"</text><text x="125" y="230" text-anchor="middle" class="note">key</text>
+  <rect x="60" y="260" width="130" height="60" class="boxG"/><text x="125" y="288" text-anchor="middle" class="code">"Mira"</text><text x="125" y="310" text-anchor="middle" class="note">key</text>
+  <rect x="280" y="130" width="170" height="170" class="box"/><text x="365" y="165" text-anchor="middle" class="code">hash function</text><text x="365" y="195" text-anchor="middle" class="code2">hash("Aya") = 2</text><text x="365" y="222" text-anchor="middle" class="code2">hash("Korg") = 2 ⚠</text><text x="365" y="249" text-anchor="middle" class="code2">hash("Mira") = 0</text>
+  <path d="M 190 130 L 275 180" class="arrow"/><path d="M 190 210 L 275 215" class="arrow"/><path d="M 190 290 L 275 260" class="arrow"/>
+  <rect x="540" y="90" width="200" height="50" class="box"/><text x="640" y="112" text-anchor="middle" class="code2">bucket 0: "Mira"</text><text x="640" y="132" text-anchor="middle" class="note">→ 42</text>
+  <rect x="540" y="150" width="200" height="50" class="box"/><text x="640" y="172" text-anchor="middle" class="code2">bucket 1: (empty)</text>
+  <rect x="540" y="210" width="200" height="90" class="boxR"/><text x="640" y="238" text-anchor="middle" class="code2">bucket 2: "Aya" → "Korg"</text><text x="640" y="262" text-anchor="middle" class="note">collision! chained →</text><text x="640" y="284" text-anchor="middle" class="note">"Aya"→100, "Korg"→7</text>
+  <path d="M 450 180 L 535 115" class="arrowB"/><path d="M 450 215 L 535 175" class="arrowB"/><path d="M 450 250 L 535 240" class="arrowB"/>
+  <text x="40" y="370" class="label">Collision: two keys, one bucket — chaining stores both in a list.</text>
+  <text x="40" y="405" class="sub">Good hash = few collisions → lookup stays O(1) on average.</text>
+  <text x="40" y="440" class="note">std::unordered_map does exactly this under the hood.</text>
+
+</svg>

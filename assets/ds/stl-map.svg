@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="STL map decision flow">
+  <style>
+    .bg { fill: #0B1F3A; }
+    .panel { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 10; }
+    .title { fill: #FFFFFF; font: bold 24px sans-serif; }
+    .sub { fill: #C8DCF0; font: 16px sans-serif; }
+    .code { fill: #FFFFFF; font: bold 17px monospace; }
+    .code2 { fill: #C8DCF0; font: 15px monospace; }
+    .label { fill: #F0C850; font: bold 15px sans-serif; }
+    .note { fill: #8FA8C0; font: 14px sans-serif; }
+    .arrow { stroke: #50C878; stroke-width: 3; fill: none; marker-end: url(#ah); }
+    .arrowR { stroke: #E6505A; stroke-width: 3; fill: none; marker-end: url(#ahR); }
+    .arrowB { stroke: #659AD2; stroke-width: 3; fill: none; marker-end: url(#ahB); }
+    .box { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 8; }
+    .boxG { fill: #14402A; stroke: #50C878; stroke-width: 2; rx: 8; }
+    .boxR { fill: #40141C; stroke: #E6505A; stroke-width: 2; rx: 8; }
+    .boxO { fill: #40301A; stroke: #F08C3C; stroke-width: 2; rx: 8; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#50C878"/></marker>
+    <marker id="ahR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#E6505A"/></marker>
+    <marker id="ahB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#659AD2"/></marker>
+  </defs>
+  <rect width="800" height="480" class="bg"/>
+
+  <text x="40" y="45" class="title">STL map — pick the right container</text>
+  <rect x="60" y="80" width="300" height="70" class="box"/><text x="210" y="110" text-anchor="middle" class="code">The problem</text><text x="210" y="135" text-anchor="middle" class="code2">need key → value lookup</text>
+  <path d="M 210 150 L 210 185" class="arrowB"/>
+  <rect x="60" y="190" width="300" height="80" class="boxO"/><text x="210" y="222" text-anchor="middle" class="code">Need it sorted?</text><text x="210" y="250" text-anchor="middle" class="code2">iterate in key order?</text>
+  <path d="M 210 270 L 130 310" class="arrow"/><text x="120" y="300" class="note">YES</text>
+  <path d="M 210 270 L 300 310" class="arrowB"/><text x="315" y="300" class="note">NO</text>
+  <rect x="40" y="320" width="200" height="90" class="boxG"/><text x="140" y="352" text-anchor="middle" class="code">std::map</text><text x="140" y="378" text-anchor="middle" class="code2">ordered (tree)</text><text x="140" y="398" text-anchor="middle" class="code2">O(log n) lookup</text>
+  <rect x="280" y="320" width="200" height="90" class="boxG"/><text x="380" y="352" text-anchor="middle" class="code">std::unordered_map</text><text x="380" y="378" text-anchor="middle" class="code2">hash table</text><text x="380" y="398" text-anchor="middle" class="code2">O(1) average lookup</text>
+  <text x="520" y="230" class="sub">Examples:</text>
+  <text x="520" y="260" class="code2">map: phone book,</text>
+  <text x="520" y="285" class="code2">leaderboard</text>
+  <text x="520" y="320" class="code2">unordered_map:</text>
+  <text x="520" y="345" class="code2">word counts,</text>
+  <text x="520" y="370" class="code2">caches, indexes</text>
+  <text x="40" y="450" class="note">std::map&lt;string, int&gt; scores;  scores["Aya"] = 100;  // key → value</text>
+
+</svg>

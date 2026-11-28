@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="Binary search tree">
+  <style>
+    .bg { fill: #0B1F3A; }
+    .panel { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 10; }
+    .title { fill: #FFFFFF; font: bold 24px sans-serif; }
+    .sub { fill: #C8DCF0; font: 16px sans-serif; }
+    .code { fill: #FFFFFF; font: bold 17px monospace; }
+    .code2 { fill: #C8DCF0; font: 15px monospace; }
+    .label { fill: #F0C850; font: bold 15px sans-serif; }
+    .note { fill: #8FA8C0; font: 14px sans-serif; }
+    .arrow { stroke: #50C878; stroke-width: 3; fill: none; marker-end: url(#ah); }
+    .arrowR { stroke: #E6505A; stroke-width: 3; fill: none; marker-end: url(#ahR); }
+    .arrowB { stroke: #659AD2; stroke-width: 3; fill: none; marker-end: url(#ahB); }
+    .box { fill: #10325C; stroke: #659AD2; stroke-width: 2; rx: 8; }
+    .boxG { fill: #14402A; stroke: #50C878; stroke-width: 2; rx: 8; }
+    .boxR { fill: #40141C; stroke: #E6505A; stroke-width: 2; rx: 8; }
+    .boxO { fill: #40301A; stroke: #F08C3C; stroke-width: 2; rx: 8; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#50C878"/></marker>
+    <marker id="ahR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#E6505A"/></marker>
+    <marker id="ahB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#659AD2"/></marker>
+  </defs>
+  <rect width="800" height="480" class="bg"/>
+
+  <text x="40" y="45" class="title">Binary Search Tree — ordered by value</text>
+  <circle cx="400" cy="110" r="32" class="boxG"/><text x="400" y="117" text-anchor="middle" class="code">50</text>
+  <circle cx="250" cy="210" r="32" class="box"/><text x="250" y="217" text-anchor="middle" class="code">30</text>
+  <circle cx="550" cy="210" r="32" class="box"/><text x="550" y="217" text-anchor="middle" class="code">70</text>
+  <circle cx="170" cy="310" r="32" class="box"/><text x="170" y="317" text-anchor="middle" class="code">20</text>
+  <circle cx="330" cy="310" r="32" class="box"/><text x="330" y="317" text-anchor="middle" class="code">40</text>
+  <circle cx="470" cy="310" r="32" class="box"/><text x="470" y="317" text-anchor="middle" class="code">60</text>
+  <circle cx="630" cy="310" r="32" class="box"/><text x="630" y="317" text-anchor="middle" class="code">80</text>
+  <line x1="380" y1="135" x2="270" y2="185" stroke="#659AD2" stroke-width="3"/>
+  <line x1="420" y1="135" x2="530" y2="185" stroke="#659AD2" stroke-width="3"/>
+  <line x1="230" y1="235" x2="190" y2="285" stroke="#659AD2" stroke-width="3"/>
+  <line x1="270" y1="235" x2="310" y2="285" stroke="#659AD2" stroke-width="3"/>
+  <line x1="530" y1="235" x2="490" y2="285" stroke="#659AD2" stroke-width="3"/>
+  <line x1="570" y1="235" x2="610" y2="285" stroke="#659AD2" stroke-width="3"/>
+  <text x="40" y="380" class="label">Rule: left &lt; node &lt; right — at every node.</text>
+  <text x="40" y="415" class="sub">In-order traversal (left → node → right) visits values sorted:</text>
+  <text x="40" y="448" class="code">20 → 30 → 40 → 50 → 60 → 70 → 80</text>
+
+</svg>

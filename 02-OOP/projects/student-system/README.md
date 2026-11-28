@@ -1,53 +1,50 @@
-# Student System (OOP)
+# Student System
 
-## Navigation
+A small student record system. It shows encapsulation in a real program: the GPA is private, and the only way to change it is a setter that checks the value first.
 
-- Based on: [Task 4 - Polymorphism](../../tasks/task4-polymorphism.md)
-- Next Step: [Exam](../exam.md)
+## What it does
 
----
+- Stores students with a name, an ID, and a GPA.
+- Rejects a GPA outside 0.0 to 4.0.
+- Prints all students and finds the one with the highest GPA.
+- Uses a `std::vector<Student>` so the list can grow.
 
-## Description
+## Files
 
-A simple system to manage student data using Object-Oriented Programming.
+- `Student.h` - the class declaration.
+- `Student.cpp` - the member function definitions.
+- `main.cpp` - creates three students, tries an invalid GPA, and prints the top student.
 
----
+## Build and run
 
-## Features
+```bash
+g++ -std=c++20 -Wall -Wextra -o /tmp/student-system main.cpp Student.cpp
+/tmp/student-system
+```
 
-- Add student
-- Display student
-- Update student
+Expected output:
 
----
+```
+All students:
+ID 101 | Sara Ahmed | GPA 3.7
+ID 102 | Omar Ali | GPA 3.2
+ID 103 | Mona Hassan | GPA 3.9
 
-## Concepts Used
+Trying to set an invalid GPA for Omar:
+Rejected: GPA must be between 0.0 and 4.0.
 
-- Classes
-- Encapsulation
-- Functions
+Top student (highest GPA):
+ID 103 | Mona Hassan | GPA 3.9
 
----
+Final list:
+ID 101 | Sara Ahmed | GPA 3.7
+ID 102 | Omar Ali | GPA 3.5
+ID 103 | Mona Hassan | GPA 3.9
+```
 
-## How it works
+## Ideas to extend it
 
-1. User enters student data
-2. System stores it
-3. System displays or updates it
-
----
-
-## Future Improvements
-
-- Multiple students
-- File storage
-- Menu system
-
----
-
-## Related Tasks
-
-- task1-classes
-- task2-encapsulation
-
-- `main.cpp` → contains the full implementation of the project
+- Add a search by ID.
+- Add a function that returns the average GPA.
+- Save the students to a file and load them back.
+- Sort the list by GPA before printing.

@@ -1,37 +1,37 @@
 #include <iostream>
-using namespace std;
+#include <vector>
 
-class Student {
-private:
-    string name;
-    int age;
-
-public:
-    void setData(string n, int a){
-        name = n;
-        age = a;
-    }
-
-    void display(){
-        cout << "Name: " << name << endl;
-        cout << "Age: " << age << endl;
-    }
-};
+#include "Student.h"
 
 int main() {
-    Student s;
+    std::vector<Student> students;
+    students.emplace_back("Sara Ahmed", 101, 3.7);
+    students.emplace_back("Omar Ali", 102, 3.2);
+    students.emplace_back("Mona Hassan", 103, 3.9);
 
-    string name;
-    int age;
+    std::cout << "All students:\n";
+    for (const auto& student : students) {
+        student.print();
+    }
 
-    cout << "Enter name: ";
-    cin >> name;
+    std::cout << "\nTrying to set an invalid GPA for Omar:\n";
+    if (!students[1].setGpa(5.0)) {
+        std::cout << "Rejected: GPA must be between 0.0 and 4.0.\n";
+    }
+    students[1].setGpa(3.5);
 
-    cout << "Enter age: ";
-    cin >> age;
+    std::cout << "\nTop student (highest GPA):\n";
+    const Student* top = &students[0];
+    for (const auto& student : students) {
+        if (student.getGpa() > top->getGpa()) {
+            top = &student;
+        }
+    }
+    top->print();
 
-    s.setData(name, age);
-    s.display();
-
+    std::cout << "\nFinal list:\n";
+    for (const auto& student : students) {
+        student.print();
+    }
     return 0;
 }

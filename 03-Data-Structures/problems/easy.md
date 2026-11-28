@@ -1,48 +1,39 @@
-# Easy Problems (Data Structures)
+# Easy Problems - Data Structures
 
-## Instructions
+Warm up. Get the syntax right, get the idea right, then move on. Each problem has a hint. Try it without the hint first.
 
-- Solve using basic data structures  
-- Focus on logic, not memorization  
-- Try without looking at solutions  
+## 1. Find the maximum
 
----
+Read 10 integers into an array and print the largest one.
 
-##  Problems List
+Hint: Start with the first element as your current max, then compare each new element against it. Do not start with 0, because all the numbers might be negative.
 
-| Problem | Topic | Link |
-|--------|------|------|
-| 263A - Beautiful Matrix | array | https://codeforces.com/problemset/problem/263/A |
-| 344A - Magnets | array | https://codeforces.com/problemset/problem/344/A |
-| 41A - Translation | string | https://codeforces.com/problemset/problem/41/A |
-| 59A - Word | string | https://codeforces.com/problemset/problem/59/A |
-| 136A - Presents | array | https://codeforces.com/problemset/problem/136/A |
-| 266B - Queue at the School | queue | https://codeforces.com/problemset/problem/266/B |
-| 339A - Helpful Maths | sorting | https://codeforces.com/problemset/problem/339/A |
-| 43A - Football | map | https://codeforces.com/problemset/problem/43/A |
-| 208A - Dubstep | string | https://codeforces.com/problemset/problem/208/A |
-| 520A - Pangram | string | https://codeforces.com/problemset/problem/520/A |
-| 69A - Young Physicist | array | https://codeforces.com/problemset/problem/69/A |
-| 158A - Next Round | array | https://codeforces.com/problemset/problem/158/A |
-| 231A - Team | array | https://codeforces.com/problemset/problem/231/A |
-| 118A - String Task | string | https://codeforces.com/problemset/problem/118/A |
-| 141A - Amusing Joke | string | https://codeforces.com/problemset/problem/141/A |
-| 282A - Bit++ | implementation | https://codeforces.com/problemset/problem/282/A |
-| 479A - Expression | math | https://codeforces.com/problemset/problem/479/A |
-| 705A - Hulk | string | https://codeforces.com/problemset/problem/705/A |
-| 734A - Anton and Danik | string | https://codeforces.com/problemset/problem/734/A |
-| 996A - Hit the Lottery | greedy | https://codeforces.com/problemset/problem/996/A |
+## 2. Reverse an array
 
----
+Reverse an array in place, without creating a second array.
 
-## Goal
+Hint: Swap the first element with the last, the second with the second-last, and keep going until the two pointers meet in the middle.
 
-- Build confidence  
-- Practice basics  
-- Improve speed  
+## 3. Count even numbers
 
----
+Given a list of integers, count how many are even.
 
-## Next Level
+Hint: A number is even if `value % 2 == 0`. Walk the list once and keep a counter.
 
- [Medium Problems](medium.md)
+## 4. Search in a linked list
+
+Write a function that takes the head of a linked list and a value, and returns true if the value is in the list.
+
+Hint: Walk from head to `nullptr`. At each node, compare. If you reach the end without a match, the answer is false.
+
+## 5. Stack push and pop
+
+Implement a stack with push, pop and top, then push 5, 10, 15 and pop them all, printing each popped value.
+
+Hint: Popping should print 15, then 10, then 5. If your output is 5, 10, 15, you built a queue by accident.
+
+## 6. Queue in order
+
+Enqueue the names Ahmed, Sara, Omar, Lina, then dequeue them all and print each one as it leaves.
+
+Hint: The output order should be exactly the input order. That is the whole point of a queue.

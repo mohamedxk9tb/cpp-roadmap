@@ -1,48 +1,39 @@
-# Medium Problems (Data Structures)
+# Medium Problems - Data Structures
 
-## Instructions
+These ask you to think about the structure, not just the code. Draw the picture first if you get stuck.
 
-- Use appropriate data structures  
-- Focus on optimization  
-- Try multiple approaches  
+## 1. Remove duplicates from a sorted array
 
----
+You have a sorted array with repeated values. Remove the duplicates in place and return the new length. Example: `[1, 1, 2, 2, 3]` becomes `[1, 2, 3]` with length 3.
 
-##  Problems List
+Hint: Use two pointers. One walks through the array, the other tracks where the next unique value should go. Because the array is sorted, duplicates always sit next to each other.
 
-| Problem | Topic | Link |
-|--------|------|------|
-| 25A - IQ Test | array | https://codeforces.com/problemset/problem/25/A |
-| 271A - Beautiful Year | implementation | https://codeforces.com/problemset/problem/271/A |
-| 339B - Xenia and Ringroad | simulation | https://codeforces.com/problemset/problem/339/B |
-| 313B - Ilya and Queries | prefix sum | https://codeforces.com/problemset/problem/313/B |
-| 363B - Fence | prefix sum | https://codeforces.com/problemset/problem/363/B |
-| 474B - Worms | binary search | https://codeforces.com/problemset/problem/474/B |
-| 500A - New Year Transportation | simulation | https://codeforces.com/problemset/problem/500/A |
-| 441A - Valera and Antique Items | sorting | https://codeforces.com/problemset/problem/441/A |
-| 276B - Little Girl and Game | string | https://codeforces.com/problemset/problem/276/B |
-| 443A - Anton and Letters | set | https://codeforces.com/problemset/problem/443/A |
-| 500B - New Year Permutation | graph | https://codeforces.com/problemset/problem/500/B |
-| 490A - Team Olympiad | array | https://codeforces.com/problemset/problem/490/A |
-| 327A - Flipping Game | greedy | https://codeforces.com/problemset/problem/327/A |
-| 459B - Pashmak and Flowers | sorting | https://codeforces.com/problemset/problem/459/B |
-| 296A - Yaroslav and Permutations | greedy | https://codeforces.com/problemset/problem/296/A |
-| 388A - Fox and Box Accumulation | greedy | https://codeforces.com/problemset/problem/388/A |
-| 456A - Laptops | sorting | https://codeforces.com/problemset/problem/456/A |
-| 242B - Big Segment | implementation | https://codeforces.com/problemset/problem/242/B |
-| 219A - k-String | string | https://codeforces.com/problemset/problem/219/A |
-| 455A - Boredom | dp intro | https://codeforces.com/problemset/problem/455/A |
+## 2. Middle of a linked list
 
----
+Find the middle node of a singly linked list in one pass, without counting the nodes first.
 
-## Goal
+Hint: Two pointers. One moves one step at a time, the other moves two steps. When the fast one reaches the end, the slow one is in the middle. Ask yourself what happens with an even number of nodes.
 
-- Apply data structures in problems  
-- Improve optimization skills  
-- Prepare for harder challenges  
+## 3. Valid parentheses
 
----
+Given a string of brackets `()[]{}`, decide if it is balanced. `()[]{}` is balanced, `([)]` is not.
 
-## Next Level
+Hint: This is the stack exercise from the notes. Push opening brackets, pop and check on closing ones. What should happen if you meet a closing bracket while the stack is empty?
 
- [Hard Problems](hard.md)
+## 4. First non-repeating character
+
+Given a string, find the first character that appears exactly once. Example: `"swiss"` gives `'w'`.
+
+Hint: Count frequencies first with an unordered_map, then walk the string again in order and return the first character whose count is 1. Why two passes instead of one?
+
+## 5. Kth smallest in a BST
+
+Given a binary search tree, find the kth smallest value.
+
+Hint: In-order traversal visits values in sorted order. Count as you go, and stop when you hit k. You do not need to visit the whole tree if k is small.
+
+## 6. Implement a queue using two stacks
+
+Build a queue where enqueue and dequeue are implemented with two stacks. Enqueue should be cheap, dequeue may move elements between the stacks.
+
+Hint: Push new items onto stack A. To dequeue, if stack B is empty, pop everything from A onto B, which reverses the order, then pop from B. Think about why that reversal gives you FIFO from LIFO parts.

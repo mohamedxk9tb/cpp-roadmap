@@ -1,342 +1,108 @@
-# Constructors
+# 06 - Constructors
 
-## Navigation
+## A real-life hook
 
-- Previous: [05 - Abstraction](05-abstraction.md)
-- Next: [07 - Destructors](07-destructors.md)
+A new bank account should never start in a broken state: no owner, negative balance, garbage data. A constructor is the setup step that runs the moment an object is created. It makes sure the object starts valid.
 
----
+Think of it as the difference between handing someone a flat-pack shelf with no instructions, and handing them a shelf that is already assembled.
 
-## Overview
+## The idea in one paragraph
 
-Constructors are special member functions that are automatically called when an object is created. They are used to initialize objects, allocate resources, and set up the initial state of a class. Constructors have the same name as the class and do not have a return type.
-
----
-
-## Explanation
-
-### Default Constructor
-
-A constructor that takes no parameters is called a default constructor. If no constructor is defined, C++ provides an implicit default constructor.
+A constructor has the same name as the class and no return type. It runs once, at creation. There are several kinds: a default constructor with no arguments, a parameterized constructor, a copy constructor, and a move constructor (note 11 covers move properly). Use the initializer list to set members before the body runs. That matters for `const` members and references, which cannot be assigned in the body at all.
 
 ```cpp
 #include <iostream>
-using namespace std;
+#include <string>
 
-class Player {
+class Book {
 private:
-    string name;
-    int score;
+    std::string title;
+    std::string author;
+    int pages = 0;
 
 public:
-    // Default constructor
-    Player() {
-        name = "Unknown";
-        score = 0;
-        cout << "Player created: " << name << endl;
+    Book() : title("Untitled"), author("Unknown"), pages(0) {
+        std::cout << "Default book created.\n";
     }
 
-    void display() {
-        cout << "Name: " << name << ", Score: " << score << endl;
+    Book(std::string t, std::string a, int p)
+        : title(t), author(a), pages(p) {
+        if (pages < 0) {
+            pages = 0;
+        }
+    }
+
+    Book(const Book& other)
+        : title(other.title), author(other.author), pages(other.pages) {
+        std::cout << "Copied: " << title << "\n";
+    }
+
+    void print() const {
+        std::cout << title << " by " << author
+                  << " (" << pages << " pages)\n";
     }
 };
 
 int main() {
-    Player p1;      // Calls default constructor
-    p1.display();
+    Book b1;
+    b1.print();
 
-    return 0;
+    Book b2{"Dune", "Frank Herbert", 412};
+    b2.print();
+
+    Book b3 = b2;
+    b3.print();
 }
 ```
 
-### Parameterized Constructor
+Expected output:
 
-Constructors that accept parameters are used to initialize objects with specific values.
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class BankAccount {
-private:
-    string accountNumber;
-    double balance;
-
-public:
-    // Parameterized constructor
-    BankAccount(string accNum, double initialBalance) {
-        accountNumber = accNum;
-        balance = initialBalance;
-    }
-
-    void display() {
-        cout << "Account: " << accountNumber
-             << ", Balance: $" << balance << endl;
-    }
-};
-
-int main() {
-    BankAccount acc1("ACC001", 1000.0);
-    BankAccount acc2("ACC002", 2500.0);
-
-    acc1.display();
-    acc2.display();
-
-    return 0;
-}
+```
+Default book created.
+Untitled by Unknown (0 pages)
+Dune by Frank Herbert (412 pages)
+Copied: Dune
+Dune by Frank Herbert (412 pages)
 ```
 
-### Constructor Overloading
+### Walkthrough, line by line
 
-A class can have multiple constructors with different parameter lists.
+- `Book()` is the default constructor. It runs for `Book b1;` and gives every field a sane value.
+- `Book(std::string t, std::string a, int p)` is the parameterized constructor. The part after the colon is the initializer list. Members are set there, before the body runs.
+- The body of the parameterized constructor only fixes one thing: a negative page count becomes 0. Validation belongs here, at the door, not scattered around the program.
+- `Book(const Book& other)` is the copy constructor. It runs for `Book b3 = b2;`. It copies each field from the other book.
+- `Book b3 = b2;` looks like assignment, but it is construction. The copy constructor runs, not the assignment operator. That distinction trips up a lot of people, me included.
+- If you write any constructor yourself, the compiler stops making a default one for you. That is why `Book b1;` would fail if the default constructor above were deleted.
 
-```cpp
-#include <iostream>
-using namespace std;
+One more rule worth memorizing: prefer the initializer list over assignment in the body. For plain `int` members the difference is small. For `std::string` members and `const` members, the list avoids a wasted default construction plus an assignment, and for `const` members it is the only way that works.
 
-class Rectangle {
-private:
-    double width;
-    double height;
-
-public:
-    // Default constructor
-    Rectangle() {
-        width = 1.0;
-        height = 1.0;
-    }
-
-    // Parameterized constructor (one parameter)
-    Rectangle(double side) {
-        width = side;
-        height = side;
-    }
-
-    // Parameterized constructor (two parameters)
-    Rectangle(double w, double h) {
-        width = w;
-        height = h;
-    }
-
-    double area() {
-        return width * height;
-    }
-
-    void display() {
-        cout << "Width: " << width << ", Height: " << height
-             << ", Area: " << area() << endl;
-    }
-};
-
-int main() {
-    Rectangle r1;           // Default
-    Rectangle r2(5.0);     // Square
-    Rectangle r3(3.0, 4.0); // Rectangle
-
-    r1.display();
-    r2.display();
-    r3.display();
-
-    return 0;
-}
-```
-
-### Initializer List
-
-Constructor initializer lists provide a more efficient way to initialize member variables.
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Student {
-private:
-    string name;
-    int id;
-    double gpa;
-
-public:
-    // Using initializer list
-    Student(string n, int i, double g) : name(n), id(i), gpa(g) {
-        cout << "Student initialized: " << name << endl;
-    }
-
-    void display() {
-        cout << "Name: " << name << ", ID: " << id
-             << ", GPA: " << gpa << endl;
-    }
-};
-
-int main() {
-    Student s1("Alice", 101, 3.8);
-    Student s2("Bob", 102, 3.5);
-
-    s1.display();
-    s2.display();
-
-    return 0;
-}
-```
-
-### Copy Constructor
-
-A copy constructor creates a new object as a copy of an existing object.
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Box {
-private:
-    double length;
-    double breadth;
-    double height;
-
-public:
-    // Parameterized constructor
-    Box(double l, double b, double h) {
-        length = l;
-        breadth = b;
-        height = h;
-    }
-
-    // Copy constructor
-    Box(const Box& obj) {
-        length = obj.length;
-        breadth = obj.breadth;
-        height = obj.height;
-        cout << "Copy constructor called" << endl;
-    }
-
-    double volume() {
-        return length * breadth * height;
-    }
-};
-
-int main() {
-    Box b1(10, 5, 3);
-    Box b2 = b1;  // Calls copy constructor
-
-    cout << "Volume of b1: " << b1.volume() << endl;
-    cout << "Volume of b2: " << b2.volume() << endl;
-
-    return 0;
-}
-```
-
-### Constructor with Validation
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Temperature {
-private:
-    double celsius;
-
-public:
-    // Constructor that accepts Fahrenheit and converts
-    Temperature(double fahrenheit) {
-        celsius = (fahrenheit - 32) * 5.0 / 9.0;
-    }
-
-    double getCelsius() {
-        return celsius;
-    }
-
-    double getFahrenheit() {
-        return celsius * 9.0 / 5.0 + 32;
-    }
-
-    void display() {
-        cout << "Celsius: " << celsius << endl;
-        cout << "Fahrenheit: " << getFahrenheit() << endl;
-    }
-};
-
-int main() {
-    Temperature t1(32);   // Freezing point
-    Temperature t2(212);  // Boiling point
-
-    cout << "Freezing point:" << endl;
-    t1.display();
-
-    cout << "\nBoiling point:" << endl;
-    t2.display();
-
-    return 0;
-}
-```
-
----
-
-## Visualization
+## A picture of it
 
 ```mermaid
-flowchart TD
-    A[Object Creation] --> B[Constructor Called]
-
-    B --> C{Constructor Type}
-    C --> D[Default: no params]
-    C --> E[Parameterized: with params]
-    C --> F[Copy: from another object]
-
-    D --> G[Initialize to defaults]
-    E --> H[Initialize with values]
-    F --> I[Clone existing object]
-
-    G --> J[Object Ready]
-    H --> J
-    I --> J
+sequenceDiagram
+    participant Main
+    participant Book
+    Main->>Book: Book{"Dune", ...}
+    Book->>Book: initializer list sets members
+    Book->>Book: body validates pages
+    Book-->>Main: ready object
 ```
 
----
+Construction is a short sequence: allocate, initialize members in order, run the body, hand back a ready object.
 
-## Advantages
+## Common mistakes
 
-| Advantage                | Description                       |
-| ------------------------ | --------------------------------- |
-| Automatic initialization | Objects are always in valid state |
-| Overloading              | Multiple ways to create objects   |
-| Encapsulation            | Hide initialization logic         |
-| Type safety              | Compile-time type checking        |
+1. **Assigning in the body instead of the initializer list.** It works, but it is slower, and it fails for `const` members and references.
+2. **Writing a constructor and losing the default one.** Add `Book() = default;` if you still want a default, or write one yourself.
+3. **A copy constructor that copies a pointer instead of what it points to.** That is a shallow copy, and it leads to two objects freeing the same memory. Notes 10 and 11 deal with this properly.
+4. **Heavy work in a constructor.** A constructor should set up the object. Reading a file or connecting to a network inside one makes errors hard to handle, because constructors have no return value.
 
----
+## Practice
 
-## Disadvantages
+1. Add a constructor to `Book` that takes only a title and sets the author to "Unknown" and pages to 0.
+2. What happens if you delete the copy constructor and write `Book b3 = b2;`? Try it.
+3. Add a `const std::string isbn;` member. Can you set it in the body? What fixes it?
 
-| Disadvantage | Description                                       |
-| ------------ | ------------------------------------------------- |
-| Complexity   | Multiple constructors can be confusing            |
-| Performance  | Initialization list should be used for efficiency |
-| Side effects | Constructors can have unintended effects          |
+## Try it yourself
 
----
-
-## Common Mistakes
-
-1. **Forgetting to initialize all members** - Leads to garbage values
-2. **Confusing constructor with destructor** - Different purposes
-3. **Not using initializer list for const members** - Compilation error
-4. **Having constructor with same parameters as copy constructor** - Ambiguity
-5. **Not providing default constructor when needed** - Compilation error
-
----
-
-## Thinking Questions
-
-1. What is the difference between default and parameterized constructors?
-2. Why should you use initializer lists for member initialization?
-3. When is the copy constructor called?
-4. Can a constructor return a value? Why or why not?
-5. What happens if you don't define any constructor?
-
----
-
-## Practice Problems
-
-1. Create a class `Circle` with radius and calculate area using constructor.
-2. Create a class `Date` with day, month, year and validate the date.
-3. Create a class `Complex` with real and imaginary parts and add two complex numbers.
-4. Create a class `Person` with name and age, and handle both default and parameterized construction.
-5. Create a class `Matrix` (2x2) with constructor that initializes to identity matrix.
+Work through [Task 6](../tasks/task6-constructors.md).

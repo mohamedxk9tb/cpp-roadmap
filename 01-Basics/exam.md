@@ -1,273 +1,130 @@
-# Basics Final Exam (C++)
+# Exam - 01 Basics
 
-## Instructions
+Total: 100 marks. Time: 90 minutes. No internet, no notes for the multiple choice and short answer parts. For the coding tasks you may use your own notes from this section.
 
-- Time: 60 minutes   
-- Focus on logic, not syntax only  
-- Write clean code  
+## Marking scheme
 
----
+| Part | Questions | Marks each | Total |
+|------|-----------|------------|-------|
+| A - Multiple choice | 10 | 3 | 30 |
+| B - Short answer | 5 | 6 | 30 |
+| C - Coding tasks | 3 | - | 40 |
+| **Total** | | | **100** |
 
-# Part 1: Theory (10 Questions)
+Coding tasks: Task 1 is 10 marks, Task 2 is 14 marks, Task 3 is 16 marks. Partial marks are given for code that compiles and does part of the job, even if the output is not perfect.
 
-1. What is the difference between:
-   - `int`, `float`, `double`
+## Part A - Multiple choice (30 marks, 3 each)
 
-2. Explain the difference between:
-   - `=` and `==`
+**1.** What is the first index of an array `int a[5];`?
+a) 1
+b) 0
+c) 5
+d) -1
 
-3. Why do we use loops instead of repeating code?
+**2.** What does `5 / 2` give in C++ when both are `int`?
+a) 2.5
+b) 2
+c) 3
+d) 2.0
 
-4. What is array indexing? Why does it start from 0?
+**3.** Which operator compares two values for equality?
+a) `=`
+b) `==`
+c) `!=`
+d) `:=`
 
-5. Difference between:
-   - function declaration
-   - function definition
+**4.** What does `int* p = nullptr;` mean?
+a) `p` points to the integer 0
+b) `p` points to nothing yet
+c) `p` is an integer with value 0
+d) `p` is uninitialised
 
-6. What is the difference between:
-   - `cin >>` and `getline()`
+**5.** Which of these is a reference declaration?
+a) `int* r = &x;`
+b) `int& r = x;`
+c) `int r = x;`
+d) `int r = &x;`
 
-7. What is a pointer? Why do we use it?
+**6.** What does `static_cast<double>(7) / 2` give?
+a) 3
+b) 3.5
+c) 4
+d) 3.0, as an integer
 
-8. Difference between:
-   - pointer and reference
+**7.** In a `for (int i = 0; i < 5; ++i)` loop, how many times does the body run?
+a) 4
+b) 5
+c) 6
+d) It runs forever
 
-9. What is type casting? Give an example.
+**8.** Which file stream is used to write to a file?
+a) `std::ifstream`
+b) `std::ofstream`
+c) `std::fstream` only, never `ofstream`
+d) `std::cout`
 
-10. What is a `struct`? When should we use it?
+**9.** What happens if you open an existing file with a plain `std::ofstream`?
+a) New text is added to the end
+b) The old contents are wiped
+c) The file is locked and cannot be read
+d) Nothing, the file is unchanged
 
----
+**10.** Which keyword says a variable must not change after it is set?
+a) `static`
+b) `constexpr`
+c) `const`
+d) `auto`
 
-# Part 2: What Will Be The Output (20 Questions)
+## Part B - Short answer (30 marks, 6 each)
 
-### Q1
+**1.** Explain the difference between a pointer and a reference. Give one situation where you would pick each one. (6 marks)
+
+**2.** A student writes `int average = (80 + 90 + 70) / 3;` and gets 80 instead of 80.0. Explain why, and show the one-line fix. (6 marks)
+
+**3.** What is the difference between scope and lifetime? Give a short example of a variable going out of scope. (6 marks)
+
+**4.** Why should you check whether a file opened before you read from it or write to it? What goes wrong if you skip the check? (6 marks)
+
+**5.** Write the output of this code, and explain each line in one sentence:
+
 ```cpp
-int x = 5;
-if(x = 10){
-    cout << x;
+#include <iostream>
+int main() {
+    int x = 3;
+    int& r = x;
+    r = 7;
+    std::cout << x << " " << r << "\n";
+    return 0;
 }
 ```
 
----
+## Part C - Coding tasks (40 marks)
 
-### Q2
-```cpp
-int x = 5;
-if(x == 10){
-    cout << "Yes";
-}else{
-    cout << "No";
-}
+**Task 1 - Even numbers and their sum (10 marks)**
+Read an integer `n` from the user. Print all even numbers from 2 up to `n`, then print their sum. If `n` is less than 2, print `No even numbers in range.`
+
+Example input `10`, output:
+
+```text
+2 4 6 8 10
+Sum: 30
 ```
 
----
+**Task 2 - Student record with file save (14 marks)**
+Define a `Student` struct with a name (`std::string`), an age (`int`), and a GPA (`double`). Read one student from the user, print their details, then save them to `student.txt` in the format `name,age,gpa` on one line. Check that the file opened, and print an error if it did not.
 
-### Q3
-```cpp
-for(int i = 0; i < 3; i++){
-    cout << i;
-}
+**Task 3 - Word statistics (16 marks)**
+Read a full sentence with `std::getline`. Print the number of words, the number of vowels (a, e, i, o, u, either case), and the longest word. If the sentence is empty, print `Empty sentence.` and stop.
+
+Example input `I love C++ programming`, output:
+
+```text
+Words: 4
+Vowels: 6
+Longest word: programming
 ```
 
----
+## Prev / Next
 
-### Q4
-```cpp
-int arr[3] = {1,2,3};
-cout << arr[2];
-```
-
----
-
-### Q5
-```cpp
-int x = 5;
-cout << ++x;
-```
-
----
-
-### Q6
-```cpp
-int x = 5;
-cout << x++;
-```
-
----
-
-### Q7
-```cpp
-int x = 3;
-while(x > 0){
-    cout << x;
-    x--;
-}
-```
-
----
-
-### Q8
-```cpp
-int arr[5] = {0};
-cout << arr[2];
-```
-
----
-
-### Q9
-```cpp
-int x = 10;
-if(x > 5 && x < 15){
-    cout << "OK";
-}
-```
-
----
-
-### Q10
-```cpp
-int x = 5;
-if(x > 10 || x == 5){
-    cout << "True";
-}
-```
-
----
-
-### Q11
-```cpp
-int x = 5;
-int y = &x;
-```
-
- What is wrong here?
-
----
-
-### Q12
-```cpp
-int x = 5;
-int* p = &x;
-cout << *p;
-```
-
----
-
-### Q13
-```cpp
-string s = "abc";
-cout << s[1];
-```
-
----
-
-### Q14
-```cpp
-string s = "abc";
-s[0] = 'z';
-cout << s;
-```
-
----
-
-### Q15
-```cpp
-int x = 5;
-int &r = x;
-r = 10;
-cout << x;
-```
-
----
-
-### Q16
-```cpp
-int x = 5;
-int* p = &x;
-*p = 20;
-cout << x;
-```
-
----
-
-### Q17
-```cpp
-int x = 5;
-if(x){
-    cout << "Yes";
-}
-```
-
----
-
-### Q18
-```cpp
-for(int i = 1; i <= 3; i++){
-    for(int j = 1; j <= 2; j++){
-        cout << "*";
-    }
-}
-```
-
----
-
-### Q19
-```cpp
-int arr[3] = {1,2,3};
-cout << arr[5];
-```
-
- What happens?
-
----
-
-### Q20
-```cpp
-int x = 5;
-cout << (x > 3 ? "Yes" : "No");
-```
-
----
-
-# Part 3: Final Coding Question
-
-## Problem: Student Management System
-
-Write a program that:
-
-- Uses a `struct` to store student data:
-  - name
-  - id
-  - grade
-
-- Allows user to:
-  1. Add students  
-  2. Display all students  
-  3. Find student by ID  
-  4. Calculate average grade  
-
----
-
-## Requirements
-
-- Use arrays  
-- Use functions  
-- Use loops and conditions  
-- Handle invalid input  
-
----
-
-## Evaluation Criteria
-
-| Criteria   | Description              |
-| ---------- | ------------------------ |
-| Logic      | Correct thinking         |
-| Code       | Clean & readable         |
-| Edge Cases | Handles errors properly  |
-| Structure  | Organized program        |
-
----
-
-## Next Step
-
- Move to: [02-OOP](../02-OOP/README.md)
+- Prev: [Basics README](README.md)
+- Next: 02 - Object-Oriented Programming

@@ -1,73 +1,41 @@
-# Calculator (C++)
+# Calculator
 
-## Navigation
+A menu calculator that keeps running until you quit. It practices variables, input and output, `if` and `switch`, loops, and functions, all in one small program.
 
-- Based on: [Task 2 - If / Else](../../tasks/task2-if.md)
-- Next Step: [Task 3 - Loops](../../tasks/task3-loops.md)
+## How to build and run
 
----
-
-##  Description
-
-A simple console-based calculator built using C++.
-
-It allows the user to perform basic arithmetic operations.
-
----
-
-## Features
-
-- Addition
-- Subtraction
-- Multiplication
-- Division
-
----
-
-## Concepts Used
-
-- Variables
-- If / Else
-- Functions
-- User Input
-
----
-
-##  How it works
-
-1. User enters two numbers
-2. User selects operation
-3. Program prints result
-
----
-
-## Example
-
+```bash
+g++ -std=c++20 -Wall -Wextra -o /tmp/calculator main.cpp
+/tmp/calculator
 ```
-Enter first number: 10
-Enter second number: 5
 
-Choose operation:
+## How it works
+
+The program shows a menu in a `do-while` style loop, reads your choice, then reads two numbers. A `switch` picks the operation. Division checks for zero before it divides, because dividing by zero is the one input that would break the maths. Bad input, like typing a letter where a number belongs, clears the error and asks again instead of crashing or looping forever.
+
+## Sample run
+
+```text
+--- Calculator ---
 1. Add
 2. Subtract
 3. Multiply
 4. Divide
-
+5. Quit
+Choose an option: 1
+Enter first number: 10
+Enter second number: 5
 Result: 15
 ```
 
----
+## What it practices
 
-## Future Improvements
+- Notes 01, 02, 03, 05, 06: variables, decisions, loops, functions, input/output
+- Input validation with `std::cin` checks
+- Splitting work into `printMenu` and `readNumber` instead of one giant `main`
 
-- Add loop to repeat operations
-- Handle division by zero
-- Add more operations
+## Try it yourself
 
----
-
-- `main.cpp` → contains the full implementation of the project
-
-##  Related Task
-
-Go to → [Task 5: Functions](../../../01-Basics/tasks/task5-functions.md)
+- Add a power operation and a remainder operation.
+- Add a running history that prints the last three results before the menu.
+- Limit the user to three bad inputs in a row, then quit with a message.

@@ -1,72 +1,38 @@
-# Binary to Decimal Converter (C++)
+# Binary to Decimal
 
-## Navigation
+Converts both ways: binary to decimal, and decimal to binary. No library conversion function does the work. The code walks the digits itself, which is the whole point.
 
-- Based on: [Task 3 - Loops](../../tasks/task3-loops.md)
-- Next Step: [Task 4 - Arrays](../../tasks/task4-arrays.md)
+## How to build and run
 
----
-
-##  Description
-
-This program converts a binary number (base 2) into its decimal equivalent (base 10).
-
----
-
-## Concepts Used
-
-- Loops
-- Math operations
-- Variables
-- Input / Output
-
----
-
-##  How it works
-
-1. User enters a binary number
-2. Program processes each digit
-3. Converts it to decimal using powers of 2
-
----
-
-## Example
-
-```
-Input: 1011
-Output: 11
+```bash
+g++ -std=c++20 -Wall -Wextra -o /tmp/binary-to-decimal main.cpp
+/tmp/binary-to-decimal
 ```
 
----
+## How it works
 
-## Formula
+Binary to decimal uses the doubling trick. Start at 0, read each digit from left to right, and do `result = result * 2 + digit`. For `1011`, that goes 0, 1, 2, 5, 11. The `c - '0'` step turns the character `'1'` into the number 1, using the fact that digit characters sit next to each other in the character table.
 
-Each digit is multiplied by:
+Decimal to binary goes the other way. Keep taking the remainder when you divide by 2, prepend it to the answer, and divide by 2 until nothing is left. Input is checked first: binary input must contain only 0 and 1, and it must fit in 62 digits so the result fits in a `long long`. Decimal input must not be negative.
 
-```
-2^position
-```
+## Sample run
 
-Example:
-
-```
-1011 = 1×2³ + 0×2² + 1×2¹ + 1×2⁰
-     = 8 + 0 + 2 + 1
-     = 11
+```text
+1. Binary to decimal
+2. Decimal to binary
+Choose an option: 1
+Enter a binary number: 1011
+1011 in decimal is 11
 ```
 
----
+## What it practices
 
-## Future Improvements
+- Notes 03, 07, 10: loops, strings, type casting
+- Validating a string character by character
+- `char` to `int` conversion with `c - '0'`
 
-- Validate input (only 0 and 1)
-- Convert decimal to binary
-- Support larger numbers
+## Try it yourself
 
----
-
-- `main.cpp` → contains the full implementation of the project
-
-##  Related Task
-
-Go to → [Task 3: Loops](../../../01-Basics/tasks/task3-loops.md)
+- Add hexadecimal to decimal as a third option.
+- Print the working steps, one line per digit, so a learner can follow the doubling.
+- Accept binary numbers with spaces, like `1011 0010`, and ignore the spaces.

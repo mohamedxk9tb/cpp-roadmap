@@ -1,329 +1,136 @@
-# Type Casting
+# 10 - Type Casting
 
-## Navigation
+## A real-life hook
 
-- Previous: [09 - References](09-references.md)
-- Next: [11 - Enums and Structs](11-enums-structs.md)
+You have a jug that holds two litres and a glass that holds 250 millilitres. Pouring from the jug into the glass loses water. Pouring from the glass into the jug loses nothing. Types work the same way. Going from a small type to a big type is safe. Going from a big type to a small type can lose information, and C++ will let you do it if you ask clearly.
 
----
+Casting is telling the compiler: I know what type this is, treat it as that other type for a moment. Done carelessly, it hides bugs. Done clearly, it fixes the integer division problem from note 01 and a dozen others like it.
 
-## Overview
+## Implicit conversion, the quiet kind
 
-Type casting is the process of converting one data type to another. C++ supports both C-style casting and C++-style casting operators. Understanding type casting is essential for proper data handling and avoiding unexpected behavior.
-
----
-
-## Explanation
-
-### Implicit Type Conversion
-
-C++ automatically converts types in certain situations:
+C++ converts some types for you without asking. A small integer fits into a double, so it just works.
 
 ```cpp
 #include <iostream>
-using namespace std;
 
 int main() {
-    // Integer promotion
-    int i = 10;
-    double d = i;  // int to double
-    cout << "int to double: " << d << endl;
+    int count = 5;
+    double price = count;
+    std::cout << "price: " << price << "\n";
 
-    // Arithmetic conversion
-    int a = 5;
-    int b = 2;
-    double result = a / b;  // integer division
-    cout << "Integer division: " << result << endl;
-
-    result = (double)a / b;  // explicit conversion
-    cout << "With cast: " << result << endl;
-
-    // Widening conversion
-    short s = 100;
-    int j = s;  // short to int
-    cout << "short to int: " << j << endl;
-
+    double pi = 3.99;
+    int rounded = pi;
+    std::cout << "rounded: " << rounded << "\n";
     return 0;
 }
 ```
 
-### C-Style Casting
+`double price = count;` is safe, 5 becomes 5.0. `int rounded = pi;` compiles but chops 3.99 down to 3, and with `-Wall -Wextra` you get a warning about it. That warning is the compiler telling you that you might be losing something. I ignored warnings like that in a lab once, and my average came out wrong for exactly this reason.
+
+Expected output:
+
+```text
+price: 5
+rounded: 3
+```
+
+## The integer division fix
+
+This is the cast you will actually use most in this section.
 
 ```cpp
 #include <iostream>
-using namespace std;
 
 int main() {
-    double pi = 3.14159;
+    int total = 17;
+    int students = 5;
 
-    // C-style cast
-    int intPi = (int)pi;
-    cout << "C-style cast: " << intPi << endl;
-
-    // Functional cast
-    int intPi2 = int(pi);
-    cout << "Functional cast: " << intPi2 << endl;
-
-    // With variables
-    int a = 10, b = 3;
-    double div = (double)a / b;
-    cout << "Division with cast: " << div << endl;
-
+    std::cout << "Wrong average: " << total / students << "\n";
+    std::cout << "Right average: " << static_cast<double>(total) / students << "\n";
     return 0;
 }
 ```
 
-### C++ Style Casting
+`total / students` is integer division, so it gives 3. `static_cast<double>(total)` turns 17 into 17.0 before the division, so the whole division becomes floating point and gives 3.4. You only need to cast one side. Casting both works too, but one is enough.
 
-C++ provides four specific casting operators:
+Expected output:
 
-#### static_cast
+```text
+Wrong average: 3
+Right average: 3.4
+```
+
+## static_cast, the cast you should reach for
+
+`static_cast` is the modern, explicit way to convert between related types. It is checked at compile time, it is easy to search for in a codebase, and it says exactly what you mean.
 
 ```cpp
 #include <iostream>
-using namespace std;
 
 int main() {
-    // Between numeric types
-    double d = 9.99;
-    int i = static_cast<int>(d);
-    cout << "static_cast double to int: " << i << endl;
+    double value = 9.7;
+    int whole = static_cast<int>(value);
+    std::cout << "whole: " << whole << "\n";
 
-    // Between enum and int
-    enum Color { RED = 1, GREEN = 2, BLUE = 3 };
-    int c = static_cast<int>(GREEN);
-    cout << "enum to int: " << c << endl;
+    char letter = static_cast<char>(65);
+    std::cout << "letter: " << letter << "\n";
 
-    // void* to typed pointer
-    void* ptr = &d;
-    double* dp = static_cast<double*>(ptr);
-    cout << "void* to double*: " << *dp << endl;
-
+    int a = 65;
+    char c = static_cast<char>(a);
+    std::cout << "c: " << c << "\n";
     return 0;
 }
 ```
 
-#### const_cast
+`static_cast<int>(9.7)` gives 9. It truncates toward zero, it does not round. `static_cast<char>(65)` gives `A`, because 65 is the character code for A. That mapping is called ASCII, and it is worth learning the codes for digits and capital letters at least.
 
-```cpp
-#include <iostream>
-using namespace std;
+Expected output:
 
-void modify(const int* cp) {
-    int* p = const_cast<int*>(cp);
-    *p = 100;  // Remove const qualifier
-}
-
-int main() {
-    int value = 50;
-    const int* cp = &value;
-
-    cout << "Before: " << *cp << endl;
-    modify(cp);
-    cout << "After: " << value << endl;
-
-    return 0;
-}
+```text
+whole: 9
+letter: A
+c: A
 ```
 
-#### reinterpret_cast
+## C-style casts, and why we avoid them
 
-```cpp
-#include <iostream>
-using namespace std;
+Old C code writes `(int)value` instead of `static_cast<int>(value)`. It works, but it is harder to find when you search, harder to read, and it can do dangerous conversions without complaining. In new C++ code, use `static_cast`. If you see a C-style cast in old code or a tutorial, translate it in your head to `static_cast` and move on.
 
-int main() {
-    int num = 0x41424344;  // ABCD in little endian
-    char* cp = reinterpret_cast<char*>(&num);
+Other casts exist, `dynamic_cast`, `const_cast`, and `reinterpret_cast`, but you do not need them in this section. `dynamic_cast` belongs to object-oriented programming, and the other two are specialist tools that can break type safety if you misuse them. Knowing they exist is enough for now.
 
-    cout << "As int: " << num << endl;
-    cout << "As chars: ";
-    for (int i = 0; i < 4; i++) {
-        cout << cp[i];
-    }
-    cout << endl;
-
-    // Pointer type conversion
-    int* ip = &num;
-    long* lp = reinterpret_cast<long*>(ip);
-
-    return 0;
-}
-```
-
-#### dynamic_cast
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Base {
-public:
-    virtual void show() {}
-};
-
-class Derived : public Base {
-public:
-    void show() override {}
-};
-
-int main() {
-    Base* base = new Derived();
-
-    // Downcast
-    Derived* derived = dynamic_cast<Derived*>(base);
-    if (derived) {
-        cout << "Downcast successful" << endl;
-    }
-
-    // Failed downcast
-    Base* base2 = new Base();
-    Derived* derived2 = dynamic_cast<Derived*>(base2);
-    if (!derived2) {
-        cout << "Downcast failed (returns nullptr)" << endl;
-    }
-
-    delete base;
-    delete base2;
-
-    return 0;
-}
-```
-
-### Safe Casting with static_cast
-
-```cpp
-#include <iostream>
-using namespace std;
-
-int main() {
-    // Converting between related types
-    char c = 'A';
-    int i = static_cast<int>(c);
-    cout << "char to int: " << i << endl;
-
-    // Boolean to int
-    bool flag = true;
-    int flagInt = static_cast<int>(flag);
-    cout << "bool to int: " << flagInt << endl;
-
-    // void pointer conversion
-    int arr[] = {1, 2, 3};
-    void* vptr = arr;
-    int* iptr = static_cast<int*>(vptr);
-    cout << "First element: " << *iptr << endl;
-
-    return 0;
-}
-```
-
-### Explicit Keyword for User-Defined Conversions
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Fraction {
-private:
-    int num, den;
-public:
-    Fraction(int n, int d) : num(n), den(d) {}
-
-    // Implicit conversion from int
-    operator int() const {
-        return num / den;
-    }
-
-    // Explicit conversion
-    explicit operator double() const {
-        return static_cast<double>(num) / den;
-    }
-};
-
-int main() {
-    Fraction f(5, 2);
-
-    // Implicit conversion (allowed)
-    int value = f;
-    cout << "Implicit: " << value << endl;
-
-    // Explicit conversion (requires cast)
-    double d = static_cast<double>(f);
-    cout << "Explicit: " << d << endl;
-
-    return 0;
-}
-```
-
----
-
-## Visualization
+## Flow
 
 ```mermaid
 flowchart TD
-    A["Type Casting"] --> B["Implicit"]
-    A --> C["Explicit"]
-
-    B --> D["Automatic"]
-    B --> E["Widening"]
-    B --> F["Narrowing"]
-
-    C --> G["C-style cast"]
-    C --> H["C++ casts"]
-
-    H --> I["static_cast"]
-    H --> J["const_cast"]
-    H --> K["reinterpret_cast"]
-    H --> L["dynamic_cast"]
+    A["int total = 17"] --> B["static_cast<double>(total)"]
+    B --> C["17.0 / 5"]
+    C --> D["3.4"]
+    E["double 9.7"] --> F["static_cast<int>(9.7)"]
+    F --> G["9, fraction lost"]
 ```
 
----
+## Common mistakes
 
-## Advantages
+**Casting too late.** `static_cast<double>(total / students)` casts the already-wrong integer result. The division happens first, gives 3, then 3 becomes 3.0. Cast before the division, not after.
 
-| Advantage      | Description                           |
-| -------------- | ------------------------------------- |
-| Type safety    | C++ casts are more explicit and safer |
-| Searchability  | Easier to find in code                |
-| Intent clarity | Each cast has specific purpose        |
-| Runtime checks | dynamic_cast provides safety          |
+**Assuming a cast rounds.** It truncates. If you need rounding, add 0.5 before casting a positive number, or use `std::round` from `<cmath>`.
 
----
+**Casting away a warning instead of fixing the cause.** A cast silences the compiler, which is exactly why it is dangerous. If the compiler warns about a conversion, ask first whether the conversion is really what you want.
 
-## Disadvantages
+**Comparing signed and unsigned.** Mixing `int` and `std::size_t` in a comparison can produce surprises, because the `int` gets converted to unsigned. Keep loop counters and sizes in matching types, or cast deliberately and comment why.
 
-| Disadvantage | Description                    |
-| ------------ | ------------------------------ |
-| Verbosity    | C++ casts are longer           |
-| Complexity   | Four different casts to choose |
-| Overuse      | Can indicate design problems   |
+## Thinking questions
 
----
+- Why is `static_cast<double>(total) / students` correct, but `static_cast<double>(total / students)` wrong? Trace the order of operations.
+- When is losing the fraction acceptable, and when is it a bug?
+- Why is a cast that is easy to search for better than one that looks like a parenthesis?
 
-## Common Mistakes
+## Practice
 
-1. **Loss of data** - Casting double to int loses decimal part
-2. **Using wrong cast** - Using static_cast where dynamic_cast needed
-3. **Casting away const** - Leads to undefined behavior
-4. **Unnecessary casts** - Hiding design problems
-5. **Pointer type confusion** - Casting incompatible pointer types
+1. Compute the average of three integers as a `double`, using a cast, and print it with two decimal places.
+2. Convert a lowercase letter to uppercase by casting to `int`, subtracting 32, and casting back to `char`. Then try the same thing with a digit character.
+3. Store 1000 in an `int`, cast it to `char`, print the result, and explain what happened.
 
----
+## Task
 
-## Thinking Questions
-
-1. What is the difference between implicit and explicit casting?
-2. When should you use static_cast vs. C-style cast?
-3. What is the purpose of const_cast?
-4. Why is dynamic_cast safer than reinterpret_cast?
-5. What happens when you cast a double to an int?
-
----
-
-## Practice Problems
-
-1. Write a program to convert Fahrenheit to Celsius using type casting.
-2. Create a program that demonstrates the difference between implicit and explicit casting.
-3. Write a program to safely cast between related classes.
-4. Create a program that shows data loss when narrowing conversions.
-5. Write a program to implement a user-defined conversion operator.
+Do [Task 10](../tasks/task10.md) - an average calculator that gets casting right.

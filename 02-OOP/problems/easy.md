@@ -1,44 +1,39 @@
-#  OOP Level - Easy Problems (800 - 1000)
+# 02-OOP - Easy Problems
 
-Solve on :contentReference[oaicite:0]{index=0}
+Six problems to warm up. Each one maps to a note. Write the code, compile it with `g++ -std=c++20 -Wall -Wextra`, and run it.
 
----
+## 1. A rectangle class
 
-##  Problems List
+Write a `Rectangle` class with private `width` and `height`, a constructor, getters, and functions `area()` and `perimeter()`. Reject negative values in the constructor by setting them to 0.
 
-| Problem | Topic | Link |
-|--------|------|------|
-| 32B - Borze | strings | https://codeforces.com/problemset/problem/32/B |
-| 110A - Nearly Lucky Number | math | https://codeforces.com/problemset/problem/110/A |
-| 116A - Tram | implementation | https://codeforces.com/problemset/problem/116/A |
-| 144A - Arrival of the General | implementation | https://codeforces.com/problemset/problem/144/A |
-| 155A - I_love_%username% | implementation | https://codeforces.com/problemset/problem/155/A |
-| 160A - Twins | greedy | https://codeforces.com/problemset/problem/160/A |
-| 228A - Is your horseshoe on the other hoof? | set | https://codeforces.com/problemset/problem/228/A |
-| 318A - Even Odds | math | https://codeforces.com/problemset/problem/318/A |
-| 337A - Puzzles | greedy | https://codeforces.com/problemset/problem/337/A |
-| 405A - Gravity Flip | sorting | https://codeforces.com/problemset/problem/405/A |
-| 432A - Choosing Teams | implementation | https://codeforces.com/problemset/problem/432/A |
-| 443A - Anton and Letters | set | https://codeforces.com/problemset/problem/443/A |
-| 467A - George and Accommodation | loops | https://codeforces.com/problemset/problem/467/A |
-| 490A - Team Olympiad | implementation | https://codeforces.com/problemset/problem/490/A |
-| 546A - Soldier and Bananas | math | https://codeforces.com/problemset/problem/546/A |
-| 617A - Elephant | greedy | https://codeforces.com/problemset/problem/617/A |
-| 677A - Vanya and Fence | implementation | https://codeforces.com/problemset/problem/677/A |
-| 703A - Mishka and Game | implementation | https://codeforces.com/problemset/problem/703/A |
-| 734B - Anton and Digits | greedy | https://codeforces.com/problemset/problem/734/B |
-| 758A - Holiday Of Equality | math | https://codeforces.com/problemset/problem/758/A |
+Hint: this is encapsulation plus constructors. Start from note 02, then check note 06 for the initializer list.
 
----
+## 2. A counter that counts itself
 
-##  Goal
+Write a `Ticket` class with a static counter that goes up every time a ticket is created and down every time one is destroyed. Add a static `getTotal()` function. Create three tickets inside a block, print the total inside and outside the block.
 
-- Improve thinking speed  
-- Practice implementation  
-- Prepare for medium problems  
+Hint: remember the outside definition of the static member, or the linker will complain. See note 08.
 
----
+## 3. Animals that speak
 
-##  Challenge
+Write a base class `Animal` with a virtual `speak()` function. Write `Dog`, `Cat`, and `Cow` classes that override it. Store them in a `std::vector<std::unique_ptr<Animal>>` and call `speak()` on each in a loop.
 
-Solve at least 10 problems without help
+Hint: the base needs a virtual destructor. If `speak` is not virtual, every animal will say the same thing. See note 04.
+
+## 4. A safe bank account
+
+Write a `BankAccount` class like the one in note 02, but add a `transferTo(BankAccount& other, double amount)` function. It should withdraw from one account and deposit into the other, and return `false` if the amount is invalid or too large. Nothing should change if the transfer fails.
+
+Hint: reuse `withdraw` and `deposit` inside `transferTo`. Do not touch the other account's private balance directly.
+
+## 5. Points that add up
+
+Write a `Point` class with `x` and `y`. Overload `operator+` so two points add coordinate by coordinate, and overload `operator<<` so a point prints as `(x, y)`.
+
+Hint: `operator<<` must be a friend function, because the left side is the stream. See note 09.
+
+## 6. A unique gift
+
+Write a function that creates a `std::unique_ptr<std::string>` holding a message, returns it, and prints the message in `main`. Then try to copy the pointer in `main` and read the error. Fix it by moving the pointer instead.
+
+Hint: `std::make_unique` is your friend. A `unique_ptr` cannot be copied, only moved. See note 10.

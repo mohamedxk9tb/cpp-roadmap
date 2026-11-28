@@ -1,112 +1,162 @@
 #include <iostream>
-using namespace std;
 
 struct Node {
     int data;
     Node* next;
+    Node(int value) : data(value), next(nullptr) {}
 };
 
-Node* head = nullptr;
+class LinkedList {
+private:
+    Node* head;
 
-// Insert at beginning
-void insertFront(int value){
-    Node* newNode = new Node{value, head};
-    head = newNode;
-}
+public:
+    LinkedList() : head(nullptr) {}
 
-// Insert at end
-void insertEnd(int value){
-    Node* newNode = new Node{value, nullptr};
+    ~LinkedList() { clear(); }
 
-    if(head == nullptr){
-        head = newNode;
-        return;
+    LinkedList(const LinkedList&) = delete;
+    LinkedList& operator=(const LinkedList&) = delete;
+
+    void clear() {
+        Node* current = head;
+        while (current != nullptr) {
+            Node* toDelete = current;
+            current = current->next;
+            delete toDelete;
+        }
+        head = nullptr;
     }
 
-    Node* temp = head;
-    while(temp->next != nullptr){
-        temp = temp->next;
+    void insertHead(int value) {
+        Node* node = new Node(value);
+        node->next = head;
+        head = node;
     }
 
-    temp->next = newNode;
-}
-
-// Delete by value
-void deleteValue(int value){
-    if(head == nullptr) return;
-
-    if(head->data == value){
-        Node* temp = head;
-        head = head->next;
-        delete temp;
-        return;
+    void insertTail(int value) {
+        Node* node = new Node(value);
+        if (head == nullptr) {
+            head = node;
+            return;
+        }
+        Node* current = head;
+        while (current->next != nullptr) {
+            current = current->next;
+        }
+        current->next = node;
     }
 
-    Node* temp = head;
-    while(temp->next != nullptr && temp->next->data != value){
-        temp = temp->next;
+    bool insertAfter(int target, int value) {
+        Node* current = head;
+        while (current != nullptr && current->data != target) {
+            current = current->next;
+        }
+        if (current == nullptr) {
+            std::cout << "Value " << target << " not found, cannot insert after it.\n";
+            return false;
+        }
+        Node* node = new Node(value);
+        node->next = current->next;
+        current->next = node;
+        return true;
     }
 
-    if(temp->next != nullptr){
-        Node* del = temp->next;
-        temp->next = del->next;
-        delete del;
-    }
-}
-
-// Search
-bool search(int value){
-    Node* temp = head;
-
-    while(temp != nullptr){
-        if(temp->data == value) return true;
-        temp = temp->next;
-    }
-
-    return false;
-}
-
-// Reverse
-void reverseList(){
-    Node* prev = nullptr;
-    Node* curr = head;
-
-    while(curr != nullptr){
-        Node* next = curr->next;
-        curr->next = prev;
-        prev = curr;
-        curr = next;
+    bool removeValue(int value) {
+        if (head == nullptr) {
+            return false;
+        }
+        if (head->data == value) {
+            Node* toDelete = head;
+            head = head->next;
+            delete toDelete;
+            return true;
+        }
+        Node* current = head;
+        while (current->next != nullptr && current->next->data != value) {
+            current = current->next;
+        }
+        if (current->next == nullptr) {
+            return false;
+        }
+        Node* toDelete = current->next;
+        current->next = toDelete->next;
+        delete toDelete;
+        return true;
     }
 
-    head = prev;
-}
-
-// Display
-void display(){
-    Node* temp = head;
-
-    while(temp != nullptr){
-        cout << temp->data << " -> ";
-        temp = temp->next;
+    bool search(int value) const {
+        Node* current = head;
+        while (current != nullptr) {
+            if (current->data == value) {
+                return true;
+            }
+            current = current->next;
+        }
+        return false;
     }
 
-    cout << "NULL" << endl;
-}
+    int size() const {
+        int count = 0;
+        Node* current = head;
+        while (current != nullptr) {
+            ++count;
+            current = current->next;
+        }
+        return count;
+    }
 
-int main(){
-    insertFront(10);
-    insertEnd(20);
-    insertEnd(30);
+    void reverse() {
+        Node* prev = nullptr;
+        Node* current = head;
+        while (current != nullptr) {
+            Node* nextNode = current->next;
+            current->next = prev;
+            prev = current;
+            current = nextNode;
+        }
+        head = prev;
+    }
 
-    display();
+    void print() const {
+        Node* current = head;
+        while (current != nullptr) {
+            std::cout << current->data;
+            if (current->next != nullptr) {
+                std::cout << " -> ";
+            }
+            current = current->next;
+        }
+        std::cout << " -> nullptr\n";
+    }
+};
 
-    deleteValue(20);
-    display();
+int main() {
+    LinkedList list;
+    list.insertTail(10);
+    list.insertTail(20);
+    list.insertTail(30);
+    std::cout << "After tail inserts: ";
+    list.print();
 
-    reverseList();
-    display();
+    list.insertHead(5);
+    std::cout << "After insert head 5: ";
+    list.print();
 
-    cout << "Search 10: " << (search(10) ? "Found" : "Not Found") << endl;
+    list.insertAfter(20, 25);
+    std::cout << "After insert 25 after 20: ";
+    list.print();
 
+    std::cout << "Search 25: " << (list.search(25) ? "found" : "not found") << '\n';
+    std::cout << "Search 99: " << (list.search(99) ? "found" : "not found") << '\n';
+    std::cout << "Size: " << list.size() << '\n';
+
+    list.removeValue(20);
+    std::cout << "After removing 20: ";
+    list.print();
+
+    list.reverse();
+    std::cout << "After reverse: ";
+    list.print();
     return 0;
 }

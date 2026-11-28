@@ -1,346 +1,99 @@
-# Destructors
+# 07 - Destructors
 
-## Navigation
+## A real-life hook
 
-- Previous: [06 - Constructors](06-constructors.md)
-- Next: [08 - Static Members](08-static.md)
+You open a file, read it, and close it. You borrow a library book and return it. Every resource you take, you give back. A destructor is the "give it back" step for an object. It runs automatically when the object dies: when it goes out of scope, or when it is deleted.
 
----
+I once wrote a small logger that opened a file in the constructor and never closed it. After a few hundred runs the program could not open new files. The fix was five lines in a destructor.
 
-## Overview
+## The idea in one paragraph
 
-Destructors are special member functions that are automatically called when an object is destroyed or goes out of scope. They are used to perform cleanup operations such as releasing resources, closing files, freeing dynamic memory, or saving state.
-
----
-
-## Explanation
-
-### What is a Destructor?
-
-A destructor has the same name as the class preceded by a tilde (~) and takes no parameters. There can only be one destructor per class.
+A destructor has the same name as the class with a `~` in front, takes no arguments, and returns nothing. It runs automatically, in reverse order of construction. It is where you release memory, close files, and clean up anything the object owns. If a class owns a raw pointer, it almost certainly needs a destructor, a copy constructor, and a copy assignment operator. That trio is the Rule of Three, and note 11 extends it to the Rule of Five.
 
 ```cpp
 #include <iostream>
-using namespace std;
+#include <string>
 
-class Logger {
+class FileLogger {
 private:
-    string message;
+    std::string name;
 
 public:
-    Logger(string msg) : message(msg) {
-        cout << "Object created: " << message << endl;
+    explicit FileLogger(std::string n) : name(n) {
+        std::cout << "Logger " << name << " opened.\n";
     }
 
-    ~Logger() {
-        cout << "Object destroyed: " << message << endl;
+    ~FileLogger() {
+        std::cout << "Logger " << name << " closed.\n";
     }
 
-    void log() {
-        cout << message << endl;
+    void log(const std::string& message) const {
+        std::cout << "[" << name << "] " << message << "\n";
     }
 };
 
-int main() {
-    Logger l1("First");
-    l1.log();
-    {
-        Logger l2("Second");
-        l2.log();
-    }  // l2 destroyed here
-
-    cout << "After inner block" << endl;
-}  // l1 destroyed here
-
-// Output:
-// Object created: First
-// First
-// Object created: Second
-// Second
-// Object destroyed: Second
-// After inner block
-// Object destroyed: First
-```
-
-### Destructor for Resource Cleanup
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class FileHandler {
-private:
-    string filename;
-    bool isOpen;
-
-public:
-    FileHandler(string name) : filename(name), isOpen(false) {
-        cout << "Opening file: " << filename << endl;
-        isOpen = true;
-    }
-
-    ~FileHandler() {
-        if (isOpen) {
-            cout << "Closing file: " << filename << endl;
-            isOpen = false;
-        }
-    }
-
-    void write(string data) {
-        cout << "Writing to " << filename << ": " << data << endl;
-    }
-};
-
-int main() {
-    FileHandler file("data.txt");
-    file.write("Hello");
-
-    return 0;
-}  // Destructor called automatically
-```
-
-### Destructor for Dynamic Memory
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class DynamicArray {
-private:
-    int* array;
-    int size;
-
-public:
-    DynamicArray(int s) : size(s) {
-        array = new int[size];
-        cout << "Memory allocated for " << size << " elements" << endl;
-    }
-
-    ~DynamicArray() {
-        delete[] array;
-        cout << "Memory freed" << endl;
-    }
-
-    void set(int index, int value) {
-        if (index >= 0 && index < size) {
-            array[index] = value;
-        }
-    }
-
-    int get(int index) {
-        if (index >= 0 && index < size) {
-            return array[index];
-        }
-        return 0;
-    }
-};
-
-int main() {
-    DynamicArray arr(5);
-    arr.set(0, 10);
-    arr.set(1, 20);
-    cout << "Element 0: " << arr.get(0) << endl;
-    cout << "Element 1: " << arr.get(1) << endl;
-
-    return 0;
-}  // Destructor frees the memory
-```
-
-### Virtual Destructor
-
-When a base class pointer points to a derived class object, the destructor must be virtual to ensure proper cleanup.
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Base {
-public:
-    Base() {
-        cout << "Base constructor" << endl;
-    }
-
-    virtual ~Base() {
-        cout << "Base destructor" << endl;
-    }
-};
-
-class Derived : public Base {
-public:
-    Derived() {
-        cout << "Derived constructor" << endl;
-    }
-
-    ~Derived() override {
-        cout << "Derived destructor" << endl;
-    }
-};
-
-int main() {
-    Base* ptr = new Derived();
-    delete ptr;
-
-    return 0;
-}
-
-// Output:
-// Base constructor
-// Derived constructor
-// Derived destructor
-// Base destructor
-```
-
-### Destructor Order
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class A {
-    string name;
-public:
-    A(string n) : name(n) {
-        cout << "Constructor: " << name << endl;
-    }
-
-    ~A() {
-        cout << "Destructor: " << name << endl;
-    }
-};
-
-int main() {
-    A obj1("First");
-    {
-        A obj2("Second");
-        A obj3("Third");
-    }  // Third destroyed, then Second
-
-    cout << "After block" << endl;
-}  // First destroyed last
-
-// Output:
-// Constructor: First
-// Constructor: Second
-// Constructor: Third
-// Destructor: Third
-// Destructor: Second
-// After block
-// Destructor: First
-```
-
-### RAII Pattern (Resource Acquisition Is Initialization)
-
-```cpp
-#include <iostream>
-using namespace std;
-
-class Mutex {
-private:
-    bool locked;
-public:
-    Mutex() : locked(false) {
-        cout << "Mutex created" << endl;
-    }
-
-    void lock() {
-        locked = true;
-        cout << "Mutex locked" << endl;
-    }
-
-    void unlock() {
-        locked = false;
-        cout << "Mutex unlocked" << endl;
-    }
-
-    ~Mutex() {
-        if (locked) {
-            cout << "Auto-unlocking mutex" << endl;
-            unlocked();
-        }
-    }
-};
-
-void criticalFunction() {
-    Mutex m;
-    m.lock();
-    cout << "Performing critical operation" << endl;
-    // Mutex automatically unlocked when m goes out of scope
+void doWork() {
+    FileLogger logger{"work"};
+    logger.log("starting");
+    logger.log("done");
 }
 
 int main() {
-    criticalFunction();
-    cout << "Function completed" << endl;
-
-    return 0;
+    std::cout << "Before scope.\n";
+    doWork();
+    std::cout << "After scope.\n";
 }
 ```
 
----
+Expected output:
 
-## Visualization
+```
+Before scope.
+Logger work opened.
+[work] starting
+[work] done
+Logger work closed.
+After scope.
+```
+
+### Walkthrough, line by line
+
+- `~FileLogger()` is the destructor. It prints a message here so you can see when it runs. In real code it would close a file or free memory.
+- `doWork` creates a `FileLogger` on the stack. The object lives only inside that function.
+- When `doWork` returns, the object goes out of scope. The destructor runs automatically. You never call it yourself.
+- The output order tells the story: opened, used, closed, then the program continues. The cleanup happens even if the function returns early.
+- If the object had been created with `new`, the destructor would only run when you call `delete`. Forgetting `delete` means the destructor never runs. That is one more reason smart pointers (note 10) are the safer default.
+
+Destruction order matters too. Members are destroyed in reverse order of their declaration. Base class destructors run after derived class destructors. That is why a virtual destructor in a base class matters: deleting through a base pointer must run the derived destructor first, then the base one.
+
+## A picture of it
 
 ```mermaid
-flowchart TD
-    A[Object Life Cycle] --> B[Object Created]
-    B --> C[Constructor Called]
-    C --> D[Object Used]
-    D --> E[Object Destroyed]
-    E --> F[Destructor Called]
-    F --> G[Cleanup Resources]
-
-    G --> H[Free Memory]
-    G --> I[Close Files]
-    G --> J[Release Locks]
-    G --> K[Save State]
+sequenceDiagram
+    participant Main
+    participant Logger
+    Main->>Logger: create in doWork
+    Logger->>Logger: constructor runs
+    Main->>Logger: log messages
+    Logger->>Logger: destructor runs at scope exit
+    Logger-->>Main: cleaned up
 ```
 
----
+Stack objects clean themselves up. That is the whole appeal of RAII, which note 10 explores in full.
 
-## Advantages
+## Common mistakes
 
-| Advantage            | Description                              |
-| -------------------- | ---------------------------------------- |
-| Automatic cleanup    | Resources freed even if exceptions occur |
-| Exception safety     | Works with RAII pattern                  |
-| Encapsulation        | Cleanup logic hidden from user           |
-| Predictable behavior | Called at predictable times              |
+1. **Calling the destructor yourself.** Almost never do this. Let scope or `delete` trigger it.
+2. **A non-virtual destructor in a base class.** Delete a derived object through a base pointer and the derived cleanup is skipped. Make base destructors virtual.
+3. **Doing work that can throw in a destructor.** Destructors run during cleanup, sometimes while another exception is already flying. A throwing destructor can end the program. Keep destructors simple and non-throwing.
+4. **Forgetting the destructor when you own a raw pointer.** If the constructor calls `new`, the destructor must call `delete`. Better still, let a smart pointer own it, and you may not need a destructor at all.
 
----
+## Practice
 
-## Disadvantages
+1. Add a second logger inside `doWork` and watch the order the destructors run in.
+2. Create a `FileLogger` with `new` and forget `delete`. What is missing from the output?
+3. Make a class that holds a raw `int*` allocated in the constructor. Write the destructor. Then rewrite it with `std::unique_ptr<int>` and notice the destructor disappears.
 
-| Disadvantage      | Description                             |
-| ----------------- | --------------------------------------- |
-| No parameters     | Cannot pass data to destructor          |
-| Single destructor | Cannot have multiple destructors        |
-| Timing issues     | Called at end of scope, may be too late |
+## Try it yourself
 
----
-
-## Common Mistakes
-
-1. **Not making base destructor virtual** - Memory leak with polymorphism
-2. **Calling delete on null pointer** - Safe but indicates design issue
-3. **Doing too much in destructor** - Can cause exceptions during cleanup
-4. **Forgetting to delete dynamically allocated memory** - Memory leak
-5. **Throwing exceptions in destructor** - Undefined behavior
-
----
-
-## Thinking Questions
-
-1. Why should destructors not throw exceptions?
-2. What is the difference between virtual and non-virtual destructors?
-3. When is a destructor called automatically?
-4. What is the RAII pattern and why is it important?
-5. Can you call a destructor explicitly? When would you?
-
----
-
-## Practice Problems
-
-1. Create a class that simulates a database connection with proper cleanup.
-2. Create a class that manages a dynamic array and properly frees memory.
-3. Create a class that tracks how many objects exist using constructor/destructor.
-4. Implement a simple smart pointer class with destructor.
-5. Create a class that logs creation and destruction of objects.
+Work through [Task 7](../tasks/task7-destructors.md).

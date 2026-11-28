@@ -1,35 +1,17 @@
-# Compiled files
-*.exe
-*.out
+# Build output and local clutter
 *.o
-*.obj
+*.out
+*.exe
+program
+student-system
+bank-system
+notes.txt
+users.txt
+scores.txt
 
-# Build folders
-build/
-bin/
-Debug/
-Release/
-
-# CMake
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-
-# VS Code
+# Editors and OS files
 .vscode/
-
-# Visual Studio
-*.vcxproj*
-*.sln
-*.user
-
-# Code::Blocks
-*.cbp
-
-# Logs
-*.log
-
-# OS files
+.idea/
+*.swp
 .DS_Store
 Thumbs.db

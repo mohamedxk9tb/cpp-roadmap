@@ -1,241 +1,168 @@
-# Strings
+# 07 - Strings
 
-## Navigation
+## A real-life hook
 
-- Previous: [06 - Input/Output](06-input-output.md)
-- Next: [08 - Pointers](08-pointers.md)
+Names, passwords, messages, file paths, search queries. Almost every program that talks to a human spends most of its time handling text. In C, text was a painful array of characters with a zero at the end. In C++, `std::string` hides that pain and gives you a proper object with useful tools built in.
 
----
+If you have used strings in Python, most of this will feel familiar. The syntax is different, but the ideas are the same: join them, slice them, search them, change them.
 
-## Overview
-
-Strings in C++ can be handled in multiple ways: C-style character arrays and the C++ `string` class. The `string` class provides powerful and safe string manipulation capabilities.
-
----
-
-## Explanation
-
-### C-Style Strings
-
-C-style strings are arrays of characters ending with a null character `\0`:
-
-```cpp
-#include <iostream>
-using namespace std;
-
-int main() {
-    char name[] = "Hello";  // Automatically adds \0
-    char greeting[20] = "World";
-
-    cout << name << endl;
-    cout << greeting << endl;
-
-    // String functions from <cstring>
-    cout << strlen(name) << endl;      // Length: 5
-    strcpy(greeting, "Hi");            // Copy string
-    strcat(name, " World");            // Concatenate
-
-    return 0;
-}
-```
-
-### C++ String Class
-
-The `string` class provides safer and more feature-rich string handling:
+## Creating and joining strings
 
 ```cpp
 #include <iostream>
 #include <string>
-using namespace std;
 
 int main() {
-    string s1 = "Hello";
-    string s2 = "World";
-    string s3;
+    std::string first = "Mohamed";
+    std::string last = "Kotb";
+    std::string full = first + " " + last;
 
-    // Concatenation
-    s3 = s1 + " " + s2;
-    cout << s3 << endl;
-
-    // Length
-    cout << "Length: " << s1.length() << endl;
-    cout << "Size: " << s1.size() << endl;
-
-    // Access characters
-    cout << "First char: " << s1[0] << endl;
-    cout << "First char: " << s1.at(0) << endl;
-
-    // Substring
-    string sub = s3.substr(0, 5);
-    cout << "Substring: " << sub << endl;
-
-    // Find
-    size_t pos = s3.find("World");
-    cout << "Found at: " << pos << endl;
-
-    // Replace
-    s3.replace(0, 5, "Hi");
-    cout << "Replaced: " << s3 << endl;
-
+    std::cout << full << "\n";
+    std::cout << "Length: " << full.length() << "\n";
+    std::cout << "First letter: " << full[0] << "\n";
+    std::cout << "Last letter: " << full[full.length() - 1] << "\n";
     return 0;
 }
 ```
 
-### String Comparison
+`+` joins strings. `.length()` tells you how many characters there are, and `.size()` does the same thing. Pick one and be consistent. `full[0]` reaches a single character by index, just like an array, because a string behaves a lot like one. The last character is at `length() - 1`, not `length()`, for the same zero-index reason as arrays.
 
-```cpp
-#include <iostream>
-#include <string>
-using namespace std;
+Expected output:
 
-int main() {
-    string s1 = "apple";
-    string s2 = "banana";
-    string s3 = "apple";
-
-    // Comparison operators
-    if (s1 == s3) cout << "s1 == s3" << endl;
-    if (s1 != s2) cout << "s1 != s2" << endl;
-    if (s1 < s2) cout << "s1 < s2 (lexicographically)" << endl;
-
-    // compare() function
-    cout << s1.compare(s2) << endl;  // Negative if s1 < s2
-
-    return 0;
-}
+```text
+Mohamed Kotb
+Length: 12
+First letter: M
+Last letter: b
 ```
 
-### String Modification
+## Comparing strings
 
 ```cpp
 #include <iostream>
 #include <string>
-using namespace std;
 
 int main() {
-    string s = "Hello World";
+    std::string password = "secret123";
+    std::string attempt = "secret123";
 
-    // Insert
-    s.insert(5, ",");
-    cout << s << endl;  // "Hello, World"
-
-    // Erase
-    s.erase(5, 1);
-    cout << s << endl;  // "Hello World"
-
-    // Push back / Pop back
-    s.push_back('!');
-    cout << s << endl;
-    s.pop_back();
-
-    // Clear
-    s.clear();
-    cout << "Empty: " << s.empty() << endl;
-
-    return 0;
-}
-```
-
-### String Input
-
-```cpp
-#include <iostream>
-#include <string>
-using namespace std;
-
-int main() {
-    string name;
-
-    // Basic input (stops at whitespace)
-    cout << "Enter name: ";
-    cin >> name;
-
-    // Line input (includes spaces)
-    cout << "Enter full name: ";
-    cin.ignore();  // Clear newline from buffer
-    getline(cin, name);
-
-    // String stream
-    string line = "one two three";
-    string word;
-    stringstream ss(line);
-    while (ss >> word) {
-        cout << word << endl;
+    if (password == attempt) {
+        std::cout << "Access granted.\n";
+    } else {
+        std::cout << "Wrong password.\n";
     }
 
+    std::string a = "apple";
+    std::string b = "banana";
+    if (a < b) {
+        std::cout << "apple comes first alphabetically.\n";
+    }
     return 0;
 }
 ```
 
----
+`==` on strings compares the actual text, not the addresses. That is different from C-style character arrays, where `==` compares pointers and almost never does what you want. `<` compares alphabetically, using character codes. It works for sorting, but remember it is case-sensitive: uppercase letters sort before lowercase ones.
 
-## Visualization
+Expected output:
+
+```text
+Access granted.
+apple comes first alphabetically.
+```
+
+## Searching and changing text
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string sentence = "I love C++ programming";
+
+    std::size_t pos = sentence.find("C++");
+    if (pos != std::string::npos) {
+        std::cout << "Found C++ at position " << pos << "\n";
+    }
+
+    std::string part = sentence.substr(7, 3);
+    std::cout << "Substring: " << part << "\n";
+
+    sentence.replace(7, 3, "Python");
+    std::cout << "After replace: " << sentence << "\n";
+
+    sentence += "!";
+    std::cout << sentence << "\n";
+    return 0;
+}
+```
+
+`find` returns the position of the match, or `std::string::npos` when there is no match. Always check for `npos` before using the position. `substr(7, 3)` takes three characters starting at index 7. `replace(7, 3, "Python")` swaps those three characters for a new word. `+=` appends to the end.
+
+Expected output:
+
+```text
+Found C++ at position 7
+Substring: C++
+After replace: I love Python programming
+I love Python programming!
+```
+
+## Reading a whole line
+
+This connects back to note 06. `cin >>` stops at a space, `getline` does not.
+
+```cpp
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string line;
+    std::cout << "Type a sentence: ";
+    std::getline(std::cin, line);
+    std::cout << "You typed " << line.length() << " characters.\n";
+    return 0;
+}
+```
+
+Sample run:
+
+```text
+Type a sentence: Hello there, friend
+You typed 19 characters.
+```
+
+## Flow
 
 ```mermaid
 flowchart LR
-    A["String Creation"] --> B["Empty: string s"]
-    A --> C["From literal: string s = \"text\""]
-    A --> D["From char*: string s = cString"]
-
-    B --> E["Operations"]
-    C --> E
-    D --> E
-
-    E --> F["Concatenation: +"]
-    E --> G["Comparison: ==, <, >"]
-    E --> H["Access: [], at()"]
-    E --> I["Modification: push_back, pop_back"]
-    E --> J["Search: find, substr"]
-    E --> K["Transform: insert, erase, replace"]
+    A["string s = hello"] --> B["s.length() = 5"]
+    B --> C["s.find l = 2"]
+    C --> D["s.substr 1,3 = ell"]
+    D --> E["s + ! = hello!"]
 ```
 
----
+## Common mistakes
 
-## Advantages
+**Forgetting `#include <string>`.** Some compilers let you get away with it because another header pulls it in. Then the code breaks on a different machine. Include it yourself, every time.
 
-| Advantage          | Description                                |
-| ------------------ | ------------------------------------------ |
-| Dynamic size       | Can grow and shrink at runtime             |
-| Safe               | No buffer overflow risks                   |
-| Rich functionality | Built-in methods for all common operations |
-| Automatic memory   | Handles allocation/deallocation            |
+**Using `==` on C-style strings.** If you ever see `char name[] = "Sara";`, comparing it with `==` compares addresses. Use `std::string` and the problem goes away.
 
----
+**Off by one with `substr` and indexes.** The second argument to `substr` is a length, not an end position. `substr(2, 4)` takes four characters starting at 2. Mixing those up gives you the wrong slice.
 
-## Disadvantages
+**Treating `find` result as an int.** It returns `std::size_t`, an unsigned type. Comparing it to -1 does not work the way you expect. Compare to `std::string::npos`.
 
-| Disadvantage   | Description                |
-| -------------- | -------------------------- |
-| Overhead       | More memory than C-strings |
-| Performance    | Some operations are slower |
-| Learning curve | Many methods to learn      |
+## Thinking questions
 
----
+- Why does `std::string` make `==` work on text when plain character arrays do not?
+- What does `find` return when the text appears twice? How would you find the second one?
+- When would you store text as a string, and when would a single `char` be enough?
 
-## Common Mistakes
+## Practice
 
-1. **Using `cin >>` for sentences** - Only reads until whitespace
-2. **Forgetting to include `<string>`** - Compilation error
-3. **Comparing strings with `==` on char arrays** - Compares pointers
-4. **Not clearing input buffer** - Causes unexpected behavior
-5. **Off-by-one errors in substr** - Index starts at 0
+1. Ask for a sentence, count how many words it has by counting spaces, and print the count.
+2. Ask for a word, print it reversed using a loop over its indexes.
+3. Check if a word is a palindrome, ignoring case, by comparing it with its reverse.
 
----
+## Task
 
-## Thinking Questions
-
-1. What is the difference between C-style strings and C++ strings?
-2. How does `substr` work? What happens if you request too many characters?
-3. Why is `getline` needed for reading lines with spaces?
-4. What is the time complexity of string concatenation with `+`?
-5. How does `find` behave when the substring is not found?
-
----
-
-## Practice Problems
-
-1. Write a program to count vowels in a string.
-2. Create a program to reverse a string.
-3. Write a program to check if a string is a palindrome.
-4. Create a program to find the longest word in a sentence.
-5. Write a program to replace all occurrences of a word in a string.
+Do [Task 7](../tasks/task7.md) - a word counter and reverser.

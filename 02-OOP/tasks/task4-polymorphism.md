@@ -1,54 +1,22 @@
-# Task 4: Polymorphism
+# Task 4 - Polymorphism
 
-## Navigation
+Related note: [04 - Polymorphism](../notes/04-polymorphism.md)
 
-- Previous Task: [Task 3 - Inheritance](task3-inheritance.md)
-- Related Lesson: [Polymorphism](../notes/04-polymorphism.md)
-- Next Task: [Task 5 - Abstraction](task5-abstraction.md)
-- Project: [Student System](../projects/student-system/README.md)
+## Goal
 
----
+Make one function work for many shapes. Add a shape, change nothing in the loop, and watch it just work.
 
-##  Requirements
+## Steps
 
-Create base class `Shape`:
+1. Copy the `Shape`, `Circle`, and `Rectangle` example from note 04 into a file.
+2. Run it and check the areas are right.
+3. Add a `Triangle` class with base and height, override `area()` and `name()`, and add one triangle to the vector in `main`.
+4. Remove `virtual` from `area()` in the base class, run it again, and write down what changed. Then put `virtual` back.
+5. Change `printArea` to take a `Shape` by value, run it, and write down what happened. Then change it back to a reference.
 
-- function draw()
+## Check yourself
 
-Create child classes:
-
-- Circle
-- Rectangle
-
-Each should have different implementation of draw()
-
----
-
-##  Constraints
-
-- Same function name
-
----
-
-##  Bonus
-
-- Add more shapes
-
----
-
-##  Challenge
-
-- Use base class pointer
-
----
-
-## Expected Concepts
-
-- overriding
-- polymorphism
-
----
-
-##  Next Task
-
-Go to → [Task 5 - Abstraction](task5-abstraction.md)
+- The triangle prints its real area through the same loop, with no changes to the loop.
+- You can explain why the version without `virtual` printed the wrong areas.
+- You can explain what slicing did when the parameter was passed by value.
+- The base class has a virtual destructor.

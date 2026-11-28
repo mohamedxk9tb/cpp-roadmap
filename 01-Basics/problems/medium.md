@@ -1,50 +1,43 @@
-#  Medium Problems (1000 - 1200)
+# Medium Problems - 01 Basics
 
-Solve on :contentReference[oaicite:0]{index=0}
+Six problems that need a bit more thought. Each one combines two or three notes. Hints are included, full solutions are not.
 
----
+## 1. Palindrome Checker
 
-##  Instructions
+Read a word and print whether it reads the same forwards and backwards, like "level" or "madam". Ignore case, so "Level" still counts.
 
-- Solve easy problems first  
-- Try to think before coding  
-- Avoid copying solutions  
-- Practice tracing your code  
+Hint: build the reversed word first, then compare the two strings with `==`. For case, convert each character to lowercase as you go. Think about where that conversion belongs.
 
----
+## 2. Prime Number Checker
 
->  Solve problems in order. Do not skip levels.
+Read an integer `n` and print whether it is prime. A prime has exactly two divisors: 1 and itself.
 
----
+Hint: loop from 2 up to `n - 1` and check `n % i == 0`. If you find a divisor, it is not prime and you can `break` early. What should you print for 0, 1, and 2? Handle those first.
 
-##  Problems List
+## 3. Gradebook Average
 
-| Problem | Topic | Link |
-|--------|------|------|
-| 977A - Wrong Subtraction | math | https://codeforces.com/problemset/problem/977/A |
-| 266A - Stones on the Table | strings | https://codeforces.com/problemset/problem/266/A |
-| 344A - Magnets | implementation | https://codeforces.com/problemset/problem/344/A |
-| 271A - Beautiful Year | brute force | https://codeforces.com/problemset/problem/271/A |
-| 136A - Presents | arrays | https://codeforces.com/problemset/problem/136/A |
-| 268A - Games | implementation | https://codeforces.com/problemset/problem/268/A |
-| 148A - Insomnia cure | math | https://codeforces.com/problemset/problem/148/A |
-| 492A - Vanya and Cubes | loops | https://codeforces.com/problemset/problem/492/A |
-| 705A - Hulk | strings | https://codeforces.com/problemset/problem/705/A |
-| 200B - Drinks | math | https://codeforces.com/problemset/problem/200/B |
-| 520A - Pangram | strings | https://codeforces.com/problemset/problem/520/A |
-| 208A - Dubstep | strings | https://codeforces.com/problemset/problem/208/A |
+Read 5 marks into an array, then print the average, the highest mark, and the lowest mark, each with a label.
 
----
+Hint: one loop can find the total, the highest, and the lowest all at once if you update all three inside it. Initialise highest to the first element, not to 0, or a class of negative marks would break it. Cast for the average.
 
-##  Goal
+## 4. Simple Menu Calculator
 
-- Improve logical thinking  
-- Handle different problem types  
-- Prepare for harder levels  
+Show a menu in a loop: 1. Add, 2. Subtract, 3. Multiply, 4. Divide, 5. Quit. Keep showing the menu until the user picks 5. For division, refuse to divide by zero.
+
+Hint: a `do-while` loop fits the menu shape, because you want to show it at least once. Use a `switch` for the choice, and read the two numbers inside each case or before the switch. Decide which reads cleaner.
+
+## 5. Count Vowels in a Sentence
+
+Read a full sentence with `std::getline` and count how many vowels it has (a, e, i, o, u, in either case). Print the count and the sentence length.
+
+Hint: loop over every character, convert it to lowercase for the check, and test it against the five vowels. A small helper function like `isVowel(char c)` keeps the loop readable.
+
+## 6. Binary to Decimal, by Hand
+
+Read a binary string like `1011` from the user and print its decimal value, 11. Do not use a library function that does the conversion for you. Walk the string yourself.
+
+Hint: start with `result = 0`. For each character from left to right, do `result = result * 2 + (c - '0')`. Trace it on paper with `1011` first, then code it. What should happen if the user types a character that is not 0 or 1?
 
 ---
 
-##  Challenge
-
-- Solve at least 8 problems without help  
-- Explain your solution in your own words  
+[Back to Basics](../README.md) | [Easy problems](easy.md) | [Exam](../exam.md)

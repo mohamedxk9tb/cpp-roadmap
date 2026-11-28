@@ -1,46 +1,43 @@
-#  Easy Problems (800 - 1000)
+# Easy Problems - 01 Basics
 
-Solve on :contentReference[oaicite:0]{index=0}
+Six warm-up problems. Solve them in order if you can, but any order works. Hints are included. Full solutions are not, on purpose. If you get stuck for more than 20 minutes on one problem, reread its note, then ask a classmate.
+
+## 1. Hello, Your Name
+
+Ask the user for their name and age, then print: `Hello <name>, you are <age> years old.`
+
+Hint: use `std::string` and `std::getline` if the name might have a space. Print a prompt before you read anything, or the user will not know the program is waiting.
+
+## 2. Sum of Two Numbers
+
+Read two integers and print their sum, difference, product, and quotient.
+
+Hint: watch out for integer division. If you want a decimal quotient, cast one side to `double` before you divide. Print the quotient with two decimal places.
+
+## 3. Even or Odd
+
+Read an integer and print whether it is even or odd.
+
+Hint: the remainder operator `%` is your friend. What does `n % 2` give you for an even number? Test with 0 and with a negative number too.
+
+## 4. Largest of Three
+
+Read three integers and print the largest one.
+
+Hint: start by assuming the first number is the largest, then compare the other two against it one at a time. An `if` without an `else` works fine here.
+
+## 5. Print Numbers 1 to N
+
+Read `n` from the user and print the numbers from 1 to `n`, one per line, then print their sum.
+
+Hint: a `for` loop with a counter and a running total variable that starts at 0. Add the counter to the total inside the loop.
+
+## 6. Reverse a String
+
+Read a word from the user and print it reversed.
+
+Hint: loop from `word.length() - 1` down to 0, printing one character at a time. Remember that the last index is length minus one, not length.
 
 ---
 
-##  Instructions
-
-- Try solving without looking at solutions  
-- Start with easiest problems  
-- Focus on understanding logic  
-
----
-
-##  Problems List
-
-| Problem | Topic | Link |
-|--------|------|------|
-| 4A - Watermelon | if | https://codeforces.com/problemset/problem/4/A |
-| 71A - Way Too Long Words | strings | https://codeforces.com/problemset/problem/71/A |
-| 231A - Team | loops | https://codeforces.com/problemset/problem/231/A |
-| 158A - Next Round | loops | https://codeforces.com/problemset/problem/158/A |
-| 50A - Domino piling | math | https://codeforces.com/problemset/problem/50/A |
-| 282A - Bit++ | implementation | https://codeforces.com/problemset/problem/282/A |
-| 263A - Beautiful Matrix | implementation | https://codeforces.com/problemset/problem/263/A |
-| 339A - Helpful Maths | sorting | https://codeforces.com/problemset/problem/339/A |
-| 112A - Petya and Strings | strings | https://codeforces.com/problemset/problem/112/A |
-| 236A - Boy or Girl | strings | https://codeforces.com/problemset/problem/236/A |
-| 281A - Word Capitalization | strings | https://codeforces.com/problemset/problem/281/A |
-| 41A - Translation | strings | https://codeforces.com/problemset/problem/41/A |
-| 59A - Word | strings | https://codeforces.com/problemset/problem/59/A |
-| 122A - Lucky Division | math | https://codeforces.com/problemset/problem/122/A |
-| 734A - Anton and Danik | strings | https://codeforces.com/problemset/problem/734/A |
----
-
-##  Goal
-
-- Understand basic logic  
-- Practice conditions and loops  
-- Build problem-solving mindset  
-
----
-
-##  Challenge
-
-Solve at least 3 problems without help
+[Back to Basics](../README.md) | [Medium problems](medium.md) | [Exam](../exam.md)
